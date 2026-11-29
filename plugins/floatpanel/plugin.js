@@ -11,8 +11,8 @@ CKEDITOR.plugins.add( 'floatpanel', {
 	var panels = {};
 
 	function getPanel( editor, doc, parentElement, definition, level ) {
-		// Generates the panel key: docId-eleId-skinName-langDir[-uiColor][-CSSs][-level]
-		var key = CKEDITOR.tools.genKey( doc.getUniqueId(), parentElement.getUniqueId(), editor.lang.dir, editor.uiColor || '', definition.css || '', level || '' ),
+		// Panels with different skin classes need separate host elements and iframe documents.
+		var key = CKEDITOR.tools.genKey( doc.getUniqueId(), parentElement.getUniqueId(), editor.lang.dir, editor.uiColor || '', definition.css || '', definition.className || '', level || '' ),
 			panel = panels[ key ];
 
 		if ( !panel ) {

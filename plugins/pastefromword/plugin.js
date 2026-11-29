@@ -53,6 +53,7 @@
 					editor._.forcePasteDialog = true;
 					editor.execCommand( 'paste', {
 						type: 'html',
+						dialogTitle: editor.lang.pastefromword.title,
 						notification: data && typeof data.notification !== 'undefined' ? data.notification : true
 					} );
 				}

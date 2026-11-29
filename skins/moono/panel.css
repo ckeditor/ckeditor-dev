@@ -40,30 +40,46 @@ This file also defines styles for panel lists (used by combos). For menu-like
 panel contents and color panels check menu.css and colorpanel.css.
 */
 
-/* The box that holds an IFRAME. It's inserted into a host document and positioned
-   absolutely by the application. It floats above the host document/editor. */
-.cke_panel
-{
-	/* Restore the loading hide */
+/* Panel iframes have their own font registry. Use the same Asap asset as the CMS. */
+@font-face {
+	font-family: 'WebJET Panel Asap';
+	src: local('Asap Regular'), url('/admin/v9/dist/fonts/asap-v15-latin-ext_latin-regular.woff2') format('woff2');
+	font-display: swap;
+}
+
+.cke_panel_container {
+	--wj-panel-font: 'WebJET Panel Asap', Asap, system-ui, sans-serif;
+	--wj-panel-ink: #13151b;
+	--wj-panel-muted: #535e73;
+	--wj-panel-border: #dddfe6;
+	--wj-panel-hover: #edf4ff;
+	--wj-panel-focus: #0063fb;
+}
+
+/* CKEditor measures the contents of the frame and sets the final width and height. */
+.cke_panel {
 	visibility: visible;
-    width: 120px;
-   	height: 100px;
-   	overflow: hidden;
-
-	background-color: #fff;
-    border: 1px solid #b6b6b6;
-    border-bottom-color: #999;
-
-   	border-radius: 3px;
-
-    box-shadow: 0 0 3px rgba(0,0,0,.15);
+	width: 120px;
+	height: 100px;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--wj-nice-gray-100, #dddfe6);
+	border-radius: 6px;
+	box-shadow: 0 8px 32px rgba(19, 21, 27, .18);
 }
 
 /* This class represents panels which are used as context menus. */
 .cke_menu_panel
 {
+	max-height: calc(100vh - 8px);
 	padding: 0;
 	margin: 0;
+}
+
+.cke_panel.cke_context_menu {
+	border: 1px solid #a5adbb;
+	border-radius: 5px;
+	box-shadow: 0 4px 10px rgba(39, 38, 30, .16);
 }
 
 /* This class represents panels which are used by rich combos. */

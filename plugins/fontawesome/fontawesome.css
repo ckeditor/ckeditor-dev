@@ -1,12 +1,91 @@
-div.fontawesomeIconsSelector .fa, div.fontawesomeIconsSelector .fas {
-    font-family: 'Font Awesome 6 Pro','Font Awesome 6 Free','Font Awesome 5 Pro','Font Awesome 5 Free','FontAwesome';
+.cke_fontawesome_dialog .cke_dialog_body:not(.cke_dialog_maximized) {
+    overflow: hidden;
+    border: 1px solid #dddfe6;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(19, 21, 27, .18);
 }
-div.fontawesomeIconsSelector {overflow:auto; text-align:center; height:400px; width:100%;}
-div.fontawesomeIconsSelector div {text-align:center;}
-div.fontawesomeIconsSelector a, div.fontawesomeIconsSelector span {margin-bottom:.5em; text-align:center;}
-div.fontawesomeIconsSelector a {padding:.5em; display:block; float:left; width:100px; border:1px solid #fff; -webkit-border-radius:5px; border-radius:5px; white-space:normal; text-align:center; height:68px;overflow:hidden;}
-div.fontawesomeIconsSelector a:hover, div.fontawesomeIconsSelector a.active {border:1px solid #ddd; background:#eee;}
-div.fontawesomeIconsSelector span {font-size:24px; color:#000;}
+.cke_fontawesome_dialog td.cke_dialog_contents_body { padding: 0; max-width: calc(100vw - 16px); }
+.cke_fontawesome_dialog .cke_dialog_page_contents[role=tabpanel] {
+    box-sizing: border-box;
+    max-height: max(140px, calc(100vh - 120px));
+    overflow: auto;
+    padding: 14px 16px;
+}
+.cke_fontawesome_dialog .cke_dialog_page_contents table { width: 100%; table-layout: fixed; }
+.cke_fontawesome_dialog .cke_dialog_page_contents td { padding: 0; }
+.cke_fontawesome_dialog .cke_dialog_page_contents > table > tbody > tr + tr > td { padding-top: 10px; }
+.cke_fontawesome_dialog .cke_fa_settings > tbody > tr,
+.cke_fontawesome_dialog .cke_fa_color tr {
+    display: grid;
+    align-items: end;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .7fr) minmax(0, 1.2fr);
+    gap: 12px;
+}
+.cke_fontawesome_dialog .cke_fa_color tr { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.cke_fontawesome_dialog .cke_fa_flags tr { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cke_fontawesome_dialog .cke_dialog_page_contents .cke_dialog_ui_hbox > td { width: auto !important; }
+.cke_fontawesome_dialog .cke_dialog_page_contents label.cke_dialog_ui_labeled_label {
+    display: block;
+    margin: 0 0 4px;
+    color: #49566c;
+    font: 14px/18px Asap, system-ui, sans-serif;
+    text-align: start;
+}
+.cke_fontawesome_dialog .cke_dialog_page_contents input.cke_dialog_ui_input_text {
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    padding: 4px 8px;
+    border: 1px solid #868ea5;
+    border-radius: 6px;
+    box-shadow: none;
+    font: 14px/20px Asap, system-ui, sans-serif;
+}
+.cke_fontawesome_dialog .cke_fa_color a.cke_dialog_ui_button {
+    box-sizing: border-box; min-height: 32px; padding: 5px 10px !important;
+}
+.cke_fontawesome_dialog .cke_fa_flags span.cke_dialog_ui_checkbox {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0;
+}
+.cke_fontawesome_dialog .cke_fa_flags input { margin: 0; width: 15px; height: 15px; accent-color: #0063fb; }
+.cke_fontawesome_dialog .cke_fa_flags label { font: 14px/20px Asap, system-ui, sans-serif; cursor: pointer; }
+.cke_fontawesome_dialog .fontawesomeIconsSelector {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    align-content: start;
+    gap: 4px;
+    height: clamp(140px, 38vh, 360px);
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 1px solid #dddfe6;
+    border-radius: 6px;
+    background: #f8f9fc;
+}
+.cke_fontawesome_dialog .cke_dialog_maximized .fontawesomeIconsSelector { height: max(140px, calc(100vh - 330px)); }
+.cke_fontawesome_dialog .fontawesomeIconsSelector button {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    min-width: 0; min-height: 68px; box-sizing: border-box; padding: 6px 4px;
+    border: 1px solid transparent; border-radius: 5px;
+    background: white; color: #23262e; cursor: pointer;
+}
+.cke_fontawesome_dialog .fontawesomeIconsSelector button:hover { background: #f1f3ff; border-color: #bfc9df; }
+.cke_fontawesome_dialog .fontawesomeIconsSelector button[aria-pressed=true] { background: #e7f0ff; border-color: #0063fb; color: #0049be; }
+.cke_fontawesome_dialog .fontawesomeIconsSelector button:focus-visible { outline: 2px solid #0063fb; outline-offset: -2px; }
+.cke_fontawesome_dialog .fontawesomeIconsSelector i {
+    font-family: 'Font Awesome 6 Pro','Font Awesome 6 Free','Font Awesome 5 Pro','Font Awesome 5 Free','FontAwesome';
+    font-size: 21px; color: var(--cke-icon-color, currentColor); cursor: inherit;
+}
+.cke_fontawesome_dialog .fontawesomeIconsSelector button span {
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+    font: 12px/15px Asap, system-ui, sans-serif; color: inherit; text-align: center; cursor: inherit;
+}
+.cke_fontawesome_dialog .fontawesomeIconsSelector [hidden] { display: none; }
+.cke_fontawesome_dialog .cke_fa_empty { grid-column: 1 / -1; padding: 16px; font: 14px/20px Asap, system-ui, sans-serif; text-align: center; }
+@media (max-width: 520px) {
+    .cke_fontawesome_dialog .cke_fa_settings > tbody > tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .cke_fontawesome_dialog .cke_fa_settings > tbody > tr > td:first-child { grid-column: 1 / -1; }
+}
 span.cke_widget_fontawesome { display: inline; position: static; }
 span.cke_widget_fontawesome span::before, span.cke_widget_fontawesome i::before { cursor: pointer; }
-.cke_dialog label { border: 0px; }

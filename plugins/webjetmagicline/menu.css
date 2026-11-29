@@ -1,0 +1,121 @@
+/* The insertion menu lives in the editable document. Scope its styles away from page content. */
+.wj-magicline-menu {
+	position: absolute;
+	z-index: 101020;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: calc(100vw - 8px);
+	box-sizing: border-box;
+	display: flex;
+	gap: 2px;
+	padding: 4px;
+	margin: 0;
+	background: #fff;
+	border: 1px solid #a5adbb;
+	border-radius: 5px;
+	box-shadow: 0 0 13px 5px rgba(255, 209, 16, .5), 0 4px 10px rgba(39, 38, 30, .16);
+}
+.wj-magicline-menu::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: -5px;
+	width: 8px;
+	height: 8px;
+	box-sizing: border-box;
+	background: #fff;
+	border: solid #a5adbb;
+	border-width: 1px 0 0 1px;
+	transform: translateX(-50%) rotate(45deg);
+	pointer-events: none;
+}
+.wj-magicline-menu--above::before {
+	top: auto;
+	bottom: -5px;
+	transform: translateX(-50%) rotate(225deg);
+}
+.wj-magicline-menu button {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	min-width: 0;
+	padding: 2px 4px;
+	color: #515d72;
+	font: 11.5px/15px Asap, system-ui, sans-serif;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.wj-magicline-menu .wj-magicline-icon {
+	display: grid;
+	box-sizing: border-box;
+	place-items: center;
+	width: 42px;
+	height: 46px;
+	border: 1px solid #dddfe6;
+	border-radius: 7px;
+	background: #f3f3f6;
+	color: #303b4d;
+}
+.wj-magicline-menu .wj-magicline-icon::before {
+	content: "";
+	display: block;
+	font-size: 30px;
+	width: 1em;
+	height: 1em;
+	background: currentColor;
+	mask: url("../../skins/moono/images/toolbar-tabler.svg?v=b26d0d9a07") 0 var(--wj-icon-offset, -19em) / 100% auto no-repeat;
+}
+.wj-magicline-menu [data-wjcommand="image"] .wj-magicline-icon {
+	--wj-icon-offset: -24em;
+	background: #edf8fb;
+	border-color: #cee6ef;
+	color: #176c88;
+}
+.wj-magicline-menu [data-wjcommand="webjetcomponentsDialog"] .wj-magicline-icon {
+	--wj-icon-offset: -30em;
+	color: #13151b;
+}
+.wj-magicline-menu [data-wjcommand="webjethtmlboxDialog"] .wj-magicline-icon {
+	--wj-icon-offset: -31em;
+	background: #fff1f5;
+	border-color: #eed4df;
+	color: #9b4668;
+}
+.wj-magicline-menu button:hover .wj-magicline-icon {
+	background: #eaf0f8;
+	border-color: #cdd9e9;
+}
+.wj-magicline-menu [data-wjcommand="webjetcomponentsDialog"]:hover .wj-magicline-icon {
+	background: #dddfe6;
+	border-color: #b2b8c8;
+}
+.wj-magicline-menu button:focus-visible .wj-magicline-icon {
+	outline: 2px solid #095bc6;
+	outline-offset: -2px;
+}
+
+/* The classic editing iframe does not load the administration tooltip stylesheet. */
+.wj-magicline-tooltip {
+	position: absolute;
+	z-index: 101021;
+	margin: 0;
+	padding: 0;
+	font: 14px/21px system-ui, sans-serif;
+	pointer-events: auto;
+}
+.wj-magicline-tooltip .tooltip-inner {
+	max-width: 200px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: #13151b;
+	color: #fff;
+	font: inherit;
+	text-align: center;
+	white-space: normal;
+	width: max-content;
+}
+.wj-magicline-tooltip .tooltip-arrow { display: none; }

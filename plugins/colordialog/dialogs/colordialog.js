@@ -15,12 +15,8 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 
 	// Reference the dialog.
 	var dialog,
-		selected;
-
-	var spacer = {
-		type: 'html',
-		html: '&nbsp;'
-	};
+		selected,
+		cellsByColor = {};
 
 	var numbering = function( id ) {
 			return CKEDITOR.tools.getNextId() + '_' + id;
@@ -31,30 +27,36 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 		table;
 
 	function clearSelected() {
-		$doc.getById( selHiColorId ).removeStyle( 'background-color' );
-		dialog.getContentElement( 'picker', 'selectedColor' ).setValue( '' );
-		removeSelected();
+		dialog.setValueOf( 'picker', 'selectedColor', '' );
 	}
 
 	function updateSelected( evt ) {
-		var target = evt.data.getTarget(),
-			color;
-
-		if ( target.getName() == 'td' && ( color = target.getChild( 0 ).getHtml() ) ) {
-			removeSelected();
-
-			selected = target;
-			selected.setAttribute( 'aria-selected', true );
-			selected.addClass( selectedColorCls );
-			dialog.getContentElement( 'picker', 'selectedColor' ).setValue( color );
-		}
+		var cell = evt.data.getTarget();
+		if ( cell.is( 'td' ) )
+			dialog.setValueOf( 'picker', 'selectedColor', cell.getAttribute( 'data-color' ) );
 	}
 
-	function removeSelected() {
+	function updateSelectedPreview() {
+		var value = this.getValue(),
+			swatch = $doc.getById( selHiColorId );
+
+		// The dialog also accepts hex codes without a hash, named colors and CSS color functions.
+		if ( /^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test( value ) )
+			value = '#' + value;
+
+		swatch.removeStyle( 'background-color' );
+		if ( value && CKEDITOR.tools._isValidColorFormat( value ) )
+			swatch.setStyle( 'background-color', value );
+
 		if ( selected ) {
 			selected.removeClass( selectedColorCls );
-			selected.removeAttribute( 'aria-selected' ); // Attribute aria-selected should also be removed when selection changes.
-			selected = null;
+			selected.removeAttribute( 'aria-selected' );
+		}
+		var color = swatch.getStyle( 'background-color' ) && swatch.getComputedStyle( 'background-color' );
+		selected = color && cellsByColor[ CKEDITOR.tools.convertRgbToHex( color ).toLowerCase() ];
+		if ( selected ) {
+			selected.addClass( selectedColorCls );
+			selected.setAttribute( 'aria-selected', true );
 		}
 	}
 
@@ -67,63 +69,38 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 		return luma >= 165;
 	}
 
-	// Distinguish focused and hover states.
-	var focused, hovered;
+	var focused;
 
-	// Apply highlight style.
 	function updateHighlight( event ) {
-		// Convert to event.
-		!event.name && ( event = new CKEDITOR.event( event ) );
-
-		var isFocus = !( /mouse/ ).test( event.name ),
-			target = event.data.getTarget(),
-			color;
-
-		if ( target.getName() == 'td' && ( color = target.getChild( 0 ).getHtml() ) ) {
-			removeHighlight( event );
-
-			isFocus ? focused = target : hovered = target;
-
-			// Apply CSS class to show focus.
-			if ( isFocus ) {
-				target.addClass( isLightColor( color ) ? focusedColorLightCls : focusedColorDarkCls );
-			}
-			setHighlight( color );
+		var cell = event.data.getTarget();
+		if ( !cell.is( 'td' ) )
+			return;
+		var color = cell.getAttribute( 'data-color' );
+		if ( event.name == 'focus' ) {
+			focused = cell;
+			cell.addClass( isLightColor( color ) ? focusedColorLightCls : focusedColorDarkCls );
 		}
+		setHighlight( color );
 	}
 
-	function clearHighlight() {
-		if ( focused ) {
-			focused.removeClass( focusedColorLightCls );
-			focused.removeClass( focusedColorDarkCls );
-		}
-		setHighlight( false );
-		focused = null;
-	}
-
-	// Remove previously focused style.
 	function removeHighlight( event ) {
-		var isFocus = !( /mouse/ ).test( event.name ),
-			target = isFocus && focused;
-
-		if ( target ) {
-			target.removeClass( focusedColorLightCls );
-			target.removeClass( focusedColorDarkCls );
-		}
-
-		if ( !( focused || hovered ) ) {
-			setHighlight( false );
+		var cell = event.data.getTarget();
+		if ( event.name == 'blur' ) {
+			cell.removeClass( focusedColorLightCls );
+			cell.removeClass( focusedColorDarkCls );
+		} else if ( focused ) {
+			setHighlight( focused.getAttribute( 'data-color' ) );
 		}
 	}
 
 	function setHighlight( color ) {
 		if ( color ) {
 			$doc.getById( hicolorId ).setStyle( 'background-color', color );
-			$doc.getById( hicolorTextId ).setHtml( color );
+			$doc.getById( hicolorTextId ).setText( color );
 
 		} else {
 			$doc.getById( hicolorId ).removeStyle( 'background-color' );
-			$doc.getById( hicolorTextId ).setHtml( '&nbsp;' );
+			$doc.getById( hicolorTextId ).setText( '—' );
 		}
 	}
 
@@ -136,25 +113,12 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 			nodeToMove;
 
 		switch ( keystroke ) {
-			// UP-ARROW
+			// The grayscale row has one more swatch than the hue rows.
 			case 38:
-				// relative is TR
-				if ( ( relative = element.getParent().getPrevious() ) ) {
-					nodeToMove = relative.getChild( [ element.getIndex() ] );
-					nodeToMove.focus();
-				}
-				domEvt.preventDefault();
-				break;
-
-			// DOWN-ARROW
 			case 40:
-				// relative is TR
-				if ( ( relative = element.getParent().getNext() ) ) {
-					nodeToMove = relative.getChild( [ element.getIndex() ] );
-					if ( nodeToMove && nodeToMove.type == 1 ) {
-						nodeToMove.focus();
-					}
-				}
+				relative = keystroke == 38 ? element.getParent().getPrevious() : element.getParent().getNext();
+				if ( relative )
+					relative.getChild( Math.min( element.getIndex(), relative.getChildCount() - 1 ) ).focus();
 				domEvt.preventDefault();
 				break;
 
@@ -207,29 +171,40 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 
 	function createColorTable() {
 		table = CKEDITOR.dom.element.createFromHtml( '<table tabIndex="-1" class="cke_colordialog_table"' +
-			' aria-label="' + lang.options + '" role="grid" style="border-collapse:separate;" cellspacing="0">' +
+			' aria-label="' + lang.options + '" role="grid">' +
 			'<caption class="cke_voice_label">' + lang.options + '</caption>' +
 			'<tbody role="presentation"></tbody></table>' );
 
 		table.on( 'mouseover', updateHighlight );
 		table.on( 'mouseout', removeHighlight );
 
-		// Create the base colors array.
-		var aColors = [ '00', '33', '66', '99', 'cc', 'ff' ];
+		// The original web-safe palette, grouped into hue columns from light to dark.
+		// The last row contains all sixteen grays, including the neutrals from the color cube.
+		var rows = [
+			'ffcccc ff9966 ffffcc ccff66 ccff99 ccffcc 99ffcc ccffff 66ccff 99ccff ccccff cc99ff ffccff ff66cc ff99cc',
+			'ff9999 ff9933 ffff99 ccff33 99ff66 99ff99 66ff99 99ffff 66cccc 6699ff 9999ff 9966ff ff99ff ff33ff ff6699',
+			'cc9999 cc9966 ffcc99 cccc66 99ff33 66ff66 33ff99 66ffff 33ccff 6699cc 9999cc 9966cc cc99cc ff33cc cc6699',
+			'ff6666 ff6633 ffff66 ffff00 66ff33 99cc99 33ff66 66ffcc 00ffff 3399ff 6666ff 9933ff ff66ff 996699 ff3399',
+			'cc6666 ff6600 ffcc66 ccff00 99cc66 33ff33 66cc99 99cccc 33cccc 3366ff 6666cc 6633ff cc66ff cc33cc ff3366',
+			'ff3333 cc6633 cccc99 cccc33 99ff00 66cc66 00ff66 33ffff 00ccff 3399cc 3333ff 6633cc cc66cc ff00ff cc3399',
+			'996666 ff3300 ffff33 999966 66ff00 33ff00 00ff33 33ffcc 669999 0099ff 666699 6600ff cc33ff ff00cc cc3366',
+			'cc3333 cc6600 ffcc33 cccc00 99cc33 00ff00 33cc66 00ffcc 00cccc 3366cc 3333cc 3300ff 9933cc 993399 ff0099',
+			'ff0033 996633 ffcc00 99cc00 66cc33 33cc33 00cc66 00ff99 339999 0066ff 0033ff 663399 cc00ff cc00cc ff0066',
+			'ff0000 cc3300 ff9900 999933 66cc00 669966 00cc33 33cc99 0099cc 336699 0000ff 3300cc 9900ff cc0099 993366',
+			'993333 993300 cc9933 999900 669933 33cc00 009933 00cc99 009999 0066cc 333399 330099 9900cc 663366 cc0066',
+			'cc0033 990000 cc9900 666633 669900 00cc00 336633 339966 336666 006699 0033cc 000099 6600cc 990099 990066',
+			'cc0000 660000 996600 666600 339900 339933 006600 009966 006666 003399 0000cc 000066 660099 660066 990033',
+			'663333 330000 663300 333300 336600 009900 003300 006633 003333 003366 333366 000033 330066 330033 660033',
+			'ffffff eeeeee dddddd cccccc bbbbbb aaaaaa 999999 888888 777777 666666 555555 444444 333333 222222 111111 000000'
+		];
 
-		// This function combines two ranges of three values from the color array into a row.
-		function appendColorRow( rangeA, rangeB ) {
-			for ( var i = rangeA; i < rangeA + 3; i++ ) {
-				var row = new $el( table.$.insertRow( -1 ) );
-				row.setAttribute( 'role', 'row' );
-
-				for ( var j = rangeB; j < rangeB + 3; j++ ) {
-					for ( var n = 0; n < 6; n++ ) {
-						appendColorCell( row.$, '#' + aColors[ j ] + aColors[ n ] + aColors[ i ] );
-					}
-				}
-			}
-		}
+		CKEDITOR.tools.array.forEach( rows, function( colors ) {
+			var row = table.$.insertRow( -1 );
+			row.setAttribute( 'role', 'row' );
+			CKEDITOR.tools.array.forEach( colors.split( ' ' ), function( color ) {
+				appendColorCell( row, '#' + color );
+			} );
+		} );
 
 		// This function creates a single color cell in the color table.
 		function appendColorCell( targetRow, color ) {
@@ -244,28 +219,14 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 			cell.on( 'blur', removeHighlight );
 
 			cell.setStyle( 'background-color', color );
+			cell.setAttribute( 'data-color', color );
+			cellsByColor[ color ] = cell;
 
 			var colorLabel = numbering( 'color_table_cell' );
 			cell.setAttribute( 'aria-labelledby', colorLabel );
 			cell.append( CKEDITOR.dom.element.createFromHtml( '<span id="' + colorLabel + '" class="cke_voice_label">' + color + '</span>', CKEDITOR.document ) );
 		}
 
-		appendColorRow( 0, 0 );
-		appendColorRow( 3, 0 );
-		appendColorRow( 0, 3 );
-		appendColorRow( 3, 3 );
-
-		// Create the last row.
-		var oRow = new $el( table.$.insertRow( -1 ) );
-		oRow.setAttribute( 'role', 'row' );
-
-		// Create the gray scale colors cells.
-		appendColorCell( oRow.$, '#000000' );
-		for ( var n = 0; n < 16; n++  ) {
-			var c = n.toString( 16 );
-			appendColorCell( oRow.$, '#' + c + c + c + c + c + c );
-		}
-		appendColorCell( oRow.$, '#ffffff' );
 	}
 
 	createColorTable();
@@ -275,94 +236,68 @@ CKEDITOR.dialog.add( 'colordialog', function( editor ) {
 
 	return {
 		title: lang.title,
-		minWidth: 360,
-		minHeight: 220,
+		minWidth: 280,
+		width: Math.min( 414, $doc.getWindow().getViewPaneSize().width - 16 ),
+		minHeight: 0,
 		onShow: function( evt ) {
-			if ( !evt.data.selectionColor ||
-				( evt.data.selectionColor == evt.data.automaticTextColor ) ||
-				( evt.data.selectionColor == '#rgba(0, 0, 0, 0)' && evt.data.type == 'back' ) ) {
-				// Fallback for IE.
-				clearSelected();
-				clearHighlight();
-				return;
-			}
-
-			var selectionColor = evt.data.selectionColor,
-				colorPalette = this.parts.contents.getElementsByTag( 'td' ).toArray(),
-				itemColor;
-
-			dialog.getContentElement( 'picker', 'selectedColor' ).setValue( selectionColor );
-
-			CKEDITOR.tools.array.forEach( colorPalette, function( paletteItem ) {
-				itemColor = CKEDITOR.tools.convertRgbToHex( paletteItem.getStyle( 'background-color' ) );
-				if ( selectionColor === itemColor ) {
-					paletteItem.focus();
-					focused = paletteItem;
-				}
-			} );
+			var color = evt.data.selectionColor;
+			if ( color && color != evt.data.automaticTextColor && !( color == '#rgba(0, 0, 0, 0)' && evt.data.type == 'back' ) )
+				dialog.setValueOf( 'picker', 'selectedColor', color );
+			focused = selected || null;
 		},
 		onLoad: function() {
-			// Update reference.
 			dialog = this;
+			dialog.getElement().addClass( 'cke_colordialog_dialog' );
+			dialog.getElement().addClass( 'wj-dialog-no-maximize' );
 		},
 		onHide: function() {
 			clearSelected();
-			clearHighlight();
+			focused = null;
+			setHighlight( false );
 		},
 		contents: [ {
 			id: 'picker',
 			label: lang.title,
 			accessKey: 'I',
 			elements: [ {
+				type: 'html',
+				html: '<div class="cke_colordialog_palette"><span class="cke_colordialog_label">' +
+					CKEDITOR.tools.htmlEncode( lang.options ) + '</span><div class="cke_colordialog_scroll"></div></div>',
+				onLoad: function() {
+					this.getElement().findOne( '.cke_colordialog_scroll' ).append( table );
+				},
+				focus: function() {
+					( focused || table.findOne( 'td' ) ).focus();
+				}
+			}, {
 				type: 'hbox',
+				className: 'cke_colordialog_values',
+				widths: [ 'auto', 'auto', 'auto' ],
 				padding: 0,
-				widths: [ '70%', '10%', '30%' ],
 				children: [ {
 					type: 'html',
-					html: '<div></div>',
+					html: '<div class="cke_colordialog_preview"><span class="cke_colordialog_label">' +
+						CKEDITOR.tools.htmlEncode( editor.lang.common.preview ) + '</span><div class="cke_colordialog_readout">' +
+						'<span aria-hidden="true" class="cke_colordialog_chip" id="' + hicolorId + '"></span>' +
+						'<span id="' + hicolorTextId + '">—</span></div></div>'
+				}, {
+					type: 'text',
+					id: 'selectedColor',
+					className: 'cke_colordialog_field',
+					label: lang.selected,
 					onLoad: function() {
-						CKEDITOR.document.getById( this.domId ).append( table );
+						var input = this.getInputElement(),
+							swatch = input.getParent().append( 'span' );
+						swatch.setAttributes( { id: selHiColorId, 'class': 'cke_colordialog_chip', 'aria-hidden': 'true' } );
+						input.setAttribute( 'placeholder', '#RRGGBB' );
+						input.on( 'input', updateSelectedPreview, this );
 					},
-					focus: function() {
-						// Restore the previously focused cell,
-						// otherwise put the initial focus on the first table cell.
-						( focused || this.getElement().getElementsByTag( 'td' ).getItem( 0 ) ).focus();
-					}
-				},
-				spacer,
-				{
-					type: 'vbox',
-					padding: 0,
-					widths: [ '70%', '5%', '25%' ],
-					children: [ {
-						type: 'html',
-						html: '<span>' + lang.highlight + '</span>' +
-							'<div id="' + hicolorId + '" style="border: 1px solid; height: 74px; width: 74px;"></div>' +
-							'<div id="' + hicolorTextId + '">&nbsp;</div><span>' + lang.selected + '</span>' +
-							'<div id="' + selHiColorId + '" style="border: 1px solid; height: 20px; width: 74px;"></div>'
-					},
-					{
-						type: 'text',
-						label: lang.selected,
-						labelStyle: 'display:none',
-						id: 'selectedColor',
-						style: 'width: 76px;margin-top:4px',
-						onChange: function() {
-							// Try to update color preview with new value. If fails, then set it no none.
-							try {
-								$doc.getById( selHiColorId ).setStyle( 'background-color', this.getValue() );
-							} catch ( e ) {
-								clearSelected();
-							}
-						}
-					},
-					spacer,
-					{
-						type: 'button',
-						id: 'clear',
-						label: lang.clear,
-						onClick: clearSelected
-					} ]
+					onChange: updateSelectedPreview
+				}, {
+					type: 'button',
+					id: 'clear',
+					label: lang.clear,
+					onClick: clearSelected
 				} ]
 			} ]
 		} ]

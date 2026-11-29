@@ -6,6 +6,7 @@
 CKEDITOR.dialog.add( 'paste', function( editor ) {
 	var lang = editor.lang.clipboard,
 		clipboard = CKEDITOR.plugins.clipboard,
+		shortcut = CKEDITOR.tools.keystrokeToString( editor.lang.common.keyboard, CKEDITOR.CTRL + 86 ),
 		lastDataTransfer;
 
 	function onPasteFrameLoad( win ) {
@@ -85,8 +86,9 @@ CKEDITOR.dialog.add( 'paste', function( editor ) {
 	return {
 		title: lang.paste,
 
-		minWidth: CKEDITOR.env.ie && CKEDITOR.env.quirks ? 370 : 350,
-		minHeight: CKEDITOR.env.quirks ? 250 : 245,
+		minWidth: 260,
+		width: Math.min( 440, CKEDITOR.document.getWindow().getViewPaneSize().width - 16 ),
+		minHeight: 196,
 		onShow: function() {
 			// FIREFOX BUG: Force the browser to render the dialog to make the to-be-
 			// inserted iframe editable. (#3366)
@@ -99,6 +101,7 @@ CKEDITOR.dialog.add( 'paste', function( editor ) {
 		},
 
 		onLoad: function() {
+			this.getElement().addClass( 'cke_paste_dialog' );
 			if ( ( CKEDITOR.env.ie7Compat || CKEDITOR.env.ie6Compat ) && editor.lang.dir == 'rtl' )
 				this.parts.contents.setStyle( 'overflow', 'hidden' );
 		},
@@ -114,7 +117,8 @@ CKEDITOR.dialog.add( 'paste', function( editor ) {
 				{
 					type: 'html',
 					id: 'pasteMsg',
-					html: '<div style="white-space:normal;width:340px">' + lang.pasteMsg + '</div>'
+					html: '<div class="cke_paste_hint"><span>' + lang.pasteMsg + '</span><kbd aria-label="' +
+						CKEDITOR.tools.htmlEncodeAttr( shortcut.aria ) + '">' + CKEDITOR.tools.htmlEncode( shortcut.display ) + '</kbd></div>'
 				},
 				{
 					type: 'html',
@@ -136,7 +140,7 @@ CKEDITOR.dialog.add( 'paste', function( editor ) {
 						var dialog = this.getDialog();
 						var htmlToLoad = '<html dir="' + editor.config.contentsLangDirection + '"' +
 							' lang="' + ( editor.config.contentsLanguage || editor.langCode ) + '">' +
-							'<head><style>body{margin:3px;height:95%;word-break:break-all;}</style></head><body>' +
+							'<head><style>html{height:100%}body{box-sizing:border-box;min-height:100%;margin:0;padding:10px 12px;color:#23262e;font:14px/1.5 system-ui,sans-serif;overflow-wrap:break-word;}</style></head><body>' +
 							'<script id="cke_actscrpt" type="text/javascript">' +
 							'window.parent.CKEDITOR.tools.callFunction(' + CKEDITOR.tools.addFunction( onPasteFrameLoad, dialog ) + ',this);' +
 							'</script></body>' +

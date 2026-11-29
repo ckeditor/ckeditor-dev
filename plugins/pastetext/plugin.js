@@ -43,6 +43,7 @@
 
 			editor.execCommand( 'paste', {
 				type: 'text',
+				dialogTitle: editor.lang.pastetext.title,
 				notification: notification ? msg : false
 			} );
 		}

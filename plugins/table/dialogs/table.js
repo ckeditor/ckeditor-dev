@@ -61,8 +61,9 @@
 
 		return {
 			title: editor.lang.table.title,
-			minWidth: 510,
-			minHeight: CKEDITOR.env.ie ? 310 : 280,
+			minWidth: 260,
+			width: Math.min( 560, CKEDITOR.document.getWindow().getViewPaneSize().width - 16 ),
+			minHeight: 0,
 
 			getModel: function( editor ) {
 				if ( this.dialog.getName() !== 'tableProperties' ) {
@@ -77,6 +78,7 @@
 
 			onLoad: function() {
 				var dialog = this;
+				dialog.getElement().addClass( 'cke_table_properties_dialog' );
 
 				var styles = dialog.getContentElement( 'advanced', 'advStyles' );
 
@@ -280,282 +282,246 @@
 				label: editor.lang.table.title,
 				elements: [ {
 					type: 'hbox',
-					widths: [ null, null ],
-					styles: [ 'vertical-align:top' ],
 					children: [ {
-						type: 'vbox',
-						padding: 0,
-						children: [
-						{
-							type: 'text',
-							id: 'txtCols',
-							'default': 5,
-							label: editor.lang.table.columns,
-							required: true,
-							controlStyle: 'width:5em',
-							validate: validatorNum( editor.lang.table.invalidCols ),
-							setup: function( selectedTable ) {
-								this.setValue( tableColumns( selectedTable ) );
-							},
-							commit: commitValue
+						type: 'text',
+						id: 'txtCols',
+						'default': 5,
+						label: editor.lang.table.columns,
+						required: true,
+						validate: validatorNum( editor.lang.table.invalidCols ),
+						setup: function( selectedTable ) {
+							this.setValue( tableColumns( selectedTable ) );
 						},
-						{
-							type: 'text',
-							id: 'txtRows',
-							'default': 2,
-							label: editor.lang.table.rows,
-							required: true,
-							controlStyle: 'width:5em',
-							validate: validatorNum( editor.lang.table.invalidRows ),
-							setup: function( selectedElement ) {
-								this.setValue( selectedElement.$.rows.length );
-							},
-							commit: commitValue
-						},
-						{
-							type: 'html',
-							html: '&nbsp;'
-						},
-						{
-							type: 'select',
-							id: 'selHeaders',
-							requiredContent: 'th',
-							'default': '',
-							label: editor.lang.table.headers,
-							items: [
-								[ editor.lang.table.headersNone, '' ],
-								[ editor.lang.table.headersRow, 'row' ],
-								[ editor.lang.table.headersColumn, 'col' ],
-								[ editor.lang.table.headersBoth, 'both' ]
-							],
-							setup: function( selectedTable ) {
-								// Fill in the headers field.
-								var dialog = this.getDialog();
-								dialog.hasColumnHeaders = true;
-
-								// Check if all the first cells in every row are TH
-								for ( var row = 0; row < selectedTable.$.rows.length; row++ ) {
-									// If just one cell isn't a TH then it isn't a header column
-									var headCell = selectedTable.$.rows[ row ].cells[ 0 ];
-									if ( headCell && headCell.nodeName.toLowerCase() != 'th' ) {
-										dialog.hasColumnHeaders = false;
-										break;
-									}
-								}
-
-								// Check if the table contains <thead>.
-								if ( ( selectedTable.$.tHead !== null ) )
-									this.setValue( dialog.hasColumnHeaders ? 'both' : 'row' );
-								else
-									this.setValue( dialog.hasColumnHeaders ? 'col' : '' );
-							},
-							commit: commitValue
-						},
-						{
-							type: 'text',
-							id: 'txtBorder',
-							requiredContent: 'table[border]',
-							// Avoid setting border which will then disappear.
-							'default': editor.filter.check( 'table[border]' ) ? 1 : 0,
-							label: editor.lang.table.border,
-							controlStyle: 'width:3em',
-							validate: CKEDITOR.dialog.validate.number( editor.lang.table.invalidBorder ),
-							setup: function( selectedTable ) {
-								this.setValue( selectedTable.getAttribute( 'border' ) || '' );
-							},
-							commit: function( data, selectedTable ) {
-								if ( this.getValue() )
-									selectedTable.setAttribute( 'border', this.getValue() );
-								else
-									selectedTable.removeAttribute( 'border' );
-							}
-						},
-						{
-							id: 'cmbAlign',
-							type: 'select',
-							requiredContent: 'table[align]',
-							'default': '',
-							label: editor.lang.common.align,
-							items: [
-								[ editor.lang.common.notSet, '' ],
-								[ editor.lang.common.left, 'left' ],
-								[ editor.lang.common.center, 'center' ],
-								[ editor.lang.common.right, 'right' ]
-							],
-							setup: function( selectedTable ) {
-								this.setValue( selectedTable.getAttribute( 'align' ) || '' );
-							},
-							commit: function( data, selectedTable ) {
-								if ( this.getValue() )
-									selectedTable.setAttribute( 'align', this.getValue() );
-								else
-									selectedTable.removeAttribute( 'align' );
-							}
-						} ]
+						commit: commitValue
 					},
 					{
-						type: 'vbox',
-						padding: 0,
-						children: [ {
-							type: 'hbox',
-							widths: [ '5em' ],
-							children: [ {
-								type: 'text',
-								id: 'txtWidth',
-								requiredContent: 'table{width}',
-								controlStyle: 'width:5em',
-								label: editor.lang.common.width,
-								title: editor.lang.common.cssLengthTooltip,
-								// Smarter default table width. (https://dev.ckeditor.com/ticket/9600)
-								'default': editor.filter.check( 'table{width}' ) ? ( editable.getSize( 'width' ) < 500 ? '100%' : 500 ) : 0,
-								getValue: defaultToPixel,
-								validate: CKEDITOR.dialog.validate.cssLength( editor.lang.common.invalidCssLength.replace( '%1', editor.lang.common.width ) ),
-								onChange: function() {
-									var styles = this.getDialog().getContentElement( 'advanced', 'advStyles' );
-									styles && styles.updateStyle( 'width', this.getValue() );
-								},
-								setup: function( selectedTable ) {
-									var val = selectedTable.getStyle( 'width' );
-									this.setValue( val );
-								},
-								commit: commitValue
-							} ]
+						type: 'text',
+						id: 'txtRows',
+						'default': 2,
+						label: editor.lang.table.rows,
+						required: true,
+						validate: validatorNum( editor.lang.table.invalidRows ),
+						setup: function( selectedElement ) {
+							this.setValue( selectedElement.$.rows.length );
 						},
-						{
-							type: 'hbox',
-							widths: [ '5em' ],
-							children: [ {
-								type: 'text',
-								id: 'txtHeight',
-								requiredContent: 'table{height}',
-								controlStyle: 'width:5em',
-								label: editor.lang.common.height,
-								title: editor.lang.common.cssLengthTooltip,
-								'default': '',
-								getValue: defaultToPixel,
-								validate: CKEDITOR.dialog.validate.cssLength( editor.lang.common.invalidCssLength.replace( '%1', editor.lang.common.height ) ),
-								onChange: function() {
-									var styles = this.getDialog().getContentElement( 'advanced', 'advStyles' );
-									styles && styles.updateStyle( 'height', this.getValue() );
-								},
+						commit: commitValue
+					},
+					{
+						type: 'select',
+						id: 'selHeaders',
+						requiredContent: 'th',
+						'default': '',
+						label: editor.lang.table.headers,
+						items: [
+							[ editor.lang.table.headersNone, '' ],
+							[ editor.lang.table.headersRow, 'row' ],
+							[ editor.lang.table.headersColumn, 'col' ],
+							[ editor.lang.table.headersBoth, 'both' ]
+						],
+						setup: function( selectedTable ) {
+							// Fill in the headers field.
+							var dialog = this.getDialog();
+							dialog.hasColumnHeaders = true;
 
-								setup: function( selectedTable ) {
-									var val = selectedTable.getStyle( 'height' );
-									val && this.setValue( val );
-								},
-								commit: commitValue
-							} ]
-						},
-						{
-							type: 'html',
-							html: '&nbsp;'
-						},
-						{
-							type: 'text',
-							id: 'txtCellSpace',
-							requiredContent: 'table[cellspacing]',
-							controlStyle: 'width:3em',
-							label: editor.lang.table.cellSpace,
-							'default': editor.filter.check( 'table[cellspacing]' ) ? 1 : 0,
-							validate: CKEDITOR.dialog.validate.number( editor.lang.table.invalidCellSpacing ),
-							setup: function( selectedTable ) {
-								this.setValue( selectedTable.getAttribute( 'cellSpacing' ) || '' );
-							},
-							commit: function( data, selectedTable ) {
-								if ( this.getValue() )
-									selectedTable.setAttribute( 'cellSpacing', this.getValue() );
-								else
-									selectedTable.removeAttribute( 'cellSpacing' );
+							// Check if all the first cells in every row are TH
+							for ( var row = 0; row < selectedTable.$.rows.length; row++ ) {
+								// If just one cell isn't a TH then it isn't a header column
+								var headCell = selectedTable.$.rows[ row ].cells[ 0 ];
+								if ( headCell && headCell.nodeName.toLowerCase() != 'th' ) {
+									dialog.hasColumnHeaders = false;
+									break;
+								}
 							}
+
+							// Check if the table contains <thead>.
+							if ( ( selectedTable.$.tHead !== null ) )
+								this.setValue( dialog.hasColumnHeaders ? 'both' : 'row' );
+							else
+								this.setValue( dialog.hasColumnHeaders ? 'col' : '' );
 						},
-						{
-							type: 'text',
-							id: 'txtCellPad',
-							requiredContent: 'table[cellpadding]',
-							controlStyle: 'width:3em',
-							label: editor.lang.table.cellPad,
-							'default': editor.filter.check( 'table[cellpadding]' ) ? 1 : 0,
-							validate: CKEDITOR.dialog.validate.number( editor.lang.table.invalidCellPadding ),
-							setup: function( selectedTable ) {
-								this.setValue( selectedTable.getAttribute( 'cellPadding' ) || '' );
-							},
-							commit: function( data, selectedTable ) {
-								if ( this.getValue() )
-									selectedTable.setAttribute( 'cellPadding', this.getValue() );
-								else
-									selectedTable.removeAttribute( 'cellPadding' );
-							}
-						} ]
+						commit: commitValue
 					} ]
 				},
 				{
-					type: 'html',
-					align: 'right',
-					html: ''
-				},
-				{
-					type: 'vbox',
-					padding: 0,
+					type: 'hbox',
 					children: [ {
 						type: 'text',
-						id: 'txtCaption',
-						requiredContent: 'caption',
-						label: editor.lang.table.caption,
-						setup: function( selectedTable ) {
-							this.enable();
-
-							var nodeList = selectedTable.getElementsByTag( 'caption' );
-							if ( nodeList.count() > 0 ) {
-								var caption = nodeList.getItem( 0 );
-								var firstElementChild = caption.getFirst( CKEDITOR.dom.walker.nodeType( CKEDITOR.NODE_ELEMENT ) );
-
-								if ( firstElementChild && !firstElementChild.equals( caption.getBogus() ) ) {
-									this.disable();
-									this.setValue( caption.getText() );
-									return;
-								}
-
-								caption = CKEDITOR.tools.trim( caption.getText() );
-								this.setValue( caption );
-							}
+						id: 'txtWidth',
+						requiredContent: 'table{width}',
+						label: editor.lang.common.width,
+						title: editor.lang.common.cssLengthTooltip,
+						// Smarter default table width. (https://dev.ckeditor.com/ticket/9600)
+						'default': editor.filter.check( 'table{width}' ) ? ( editable.getSize( 'width' ) < 500 ? '100%' : 500 ) : 0,
+						getValue: defaultToPixel,
+						validate: CKEDITOR.dialog.validate.cssLength( editor.lang.common.invalidCssLength.replace( '%1', editor.lang.common.width ) ),
+						onChange: function() {
+							var styles = this.getDialog().getContentElement( 'advanced', 'advStyles' );
+							styles && styles.updateStyle( 'width', this.getValue() );
 						},
-						commit: function( data, table ) {
-							if ( !this.isEnabled() )
-								return;
-
-							var caption = this.getValue(),
-								captionElement = table.getElementsByTag( 'caption' );
-							if ( caption ) {
-								if ( captionElement.count() > 0 ) {
-									captionElement = captionElement.getItem( 0 );
-									captionElement.setHtml( '' );
-								} else {
-									captionElement = new CKEDITOR.dom.element( 'caption', editor.document );
-									table.append( captionElement, true );
-								}
-								captionElement.append( new CKEDITOR.dom.text( caption, editor.document ) );
-							} else if ( captionElement.count() > 0 ) {
-								for ( var i = captionElement.count() - 1; i >= 0; i-- )
-									captionElement.getItem( i ).remove();
-							}
-						}
+						setup: function( selectedTable ) {
+							var val = selectedTable.getStyle( 'width' );
+							this.setValue( val );
+						},
+						commit: commitValue
 					},
 					{
 						type: 'text',
-						id: 'txtSummary',
-						bidi: true,
-						requiredContent: 'table[summary]',
-						label: editor.lang.table.summary,
+						id: 'txtHeight',
+						requiredContent: 'table{height}',
+						label: editor.lang.common.height,
+						title: editor.lang.common.cssLengthTooltip,
+						'default': '',
+						getValue: defaultToPixel,
+						validate: CKEDITOR.dialog.validate.cssLength( editor.lang.common.invalidCssLength.replace( '%1', editor.lang.common.height ) ),
+						onChange: function() {
+							var styles = this.getDialog().getContentElement( 'advanced', 'advStyles' );
+							styles && styles.updateStyle( 'height', this.getValue() );
+						},
+
 						setup: function( selectedTable ) {
-							this.setValue( selectedTable.getAttribute( 'summary' ) || '' );
+							var val = selectedTable.getStyle( 'height' );
+							val && this.setValue( val );
+						},
+						commit: commitValue
+					},
+					{
+						id: 'cmbAlign',
+						type: 'select',
+						requiredContent: 'table[align]',
+						'default': '',
+						label: editor.lang.common.align,
+						items: [
+							[ editor.lang.common.notSet, '' ],
+							[ editor.lang.common.left, 'left' ],
+							[ editor.lang.common.center, 'center' ],
+							[ editor.lang.common.right, 'right' ]
+						],
+						setup: function( selectedTable ) {
+							this.setValue( selectedTable.getAttribute( 'align' ) || '' );
 						},
 						commit: function( data, selectedTable ) {
 							if ( this.getValue() )
-								selectedTable.setAttribute( 'summary', this.getValue() );
+								selectedTable.setAttribute( 'align', this.getValue() );
 							else
-								selectedTable.removeAttribute( 'summary' );
+								selectedTable.removeAttribute( 'align' );
 						}
 					} ]
+				},
+				{
+					type: 'hbox',
+					children: [ {
+						type: 'text',
+						id: 'txtBorder',
+						requiredContent: 'table[border]',
+						// Avoid setting border which will then disappear.
+						'default': editor.filter.check( 'table[border]' ) ? 1 : 0,
+						label: editor.lang.table.border,
+						validate: CKEDITOR.dialog.validate.number( editor.lang.table.invalidBorder ),
+						setup: function( selectedTable ) {
+							this.setValue( selectedTable.getAttribute( 'border' ) || '' );
+						},
+						commit: function( data, selectedTable ) {
+							if ( this.getValue() )
+								selectedTable.setAttribute( 'border', this.getValue() );
+							else
+								selectedTable.removeAttribute( 'border' );
+						}
+					},
+					{
+						type: 'text',
+						id: 'txtCellSpace',
+						requiredContent: 'table[cellspacing]',
+						label: editor.lang.table.cellSpace,
+						'default': editor.filter.check( 'table[cellspacing]' ) ? 1 : 0,
+						validate: CKEDITOR.dialog.validate.number( editor.lang.table.invalidCellSpacing ),
+						setup: function( selectedTable ) {
+							this.setValue( selectedTable.getAttribute( 'cellSpacing' ) || '' );
+						},
+						commit: function( data, selectedTable ) {
+							if ( this.getValue() )
+								selectedTable.setAttribute( 'cellSpacing', this.getValue() );
+							else
+								selectedTable.removeAttribute( 'cellSpacing' );
+						}
+					},
+					{
+						type: 'text',
+						id: 'txtCellPad',
+						requiredContent: 'table[cellpadding]',
+						label: editor.lang.table.cellPad,
+						'default': editor.filter.check( 'table[cellpadding]' ) ? 1 : 0,
+						validate: CKEDITOR.dialog.validate.number( editor.lang.table.invalidCellPadding ),
+						setup: function( selectedTable ) {
+							this.setValue( selectedTable.getAttribute( 'cellPadding' ) || '' );
+						},
+						commit: function( data, selectedTable ) {
+							if ( this.getValue() )
+								selectedTable.setAttribute( 'cellPadding', this.getValue() );
+							else
+								selectedTable.removeAttribute( 'cellPadding' );
+						}
+					} ]
+				},
+				{
+					type: 'text',
+					id: 'txtCaption',
+					className: 'cke_table_caption',
+					requiredContent: 'caption',
+					label: editor.lang.table.caption,
+					setup: function( selectedTable ) {
+						this.enable();
+
+						var nodeList = selectedTable.getElementsByTag( 'caption' );
+						if ( nodeList.count() > 0 ) {
+							var caption = nodeList.getItem( 0 );
+							var firstElementChild = caption.getFirst( CKEDITOR.dom.walker.nodeType( CKEDITOR.NODE_ELEMENT ) );
+
+							if ( firstElementChild && !firstElementChild.equals( caption.getBogus() ) ) {
+								this.disable();
+								this.setValue( caption.getText() );
+								return;
+							}
+
+							caption = CKEDITOR.tools.trim( caption.getText() );
+							this.setValue( caption );
+						}
+					},
+					commit: function( data, table ) {
+						if ( !this.isEnabled() )
+							return;
+
+						var caption = this.getValue(),
+							captionElement = table.getElementsByTag( 'caption' );
+						if ( caption ) {
+							if ( captionElement.count() > 0 ) {
+								captionElement = captionElement.getItem( 0 );
+								captionElement.setHtml( '' );
+							} else {
+								captionElement = new CKEDITOR.dom.element( 'caption', editor.document );
+								table.append( captionElement, true );
+							}
+							captionElement.append( new CKEDITOR.dom.text( caption, editor.document ) );
+						} else if ( captionElement.count() > 0 ) {
+							for ( var i = captionElement.count() - 1; i >= 0; i-- )
+								captionElement.getItem( i ).remove();
+						}
+					}
+				},
+				{
+					type: 'text',
+					id: 'txtSummary',
+					bidi: true,
+					requiredContent: 'table[summary]',
+					label: editor.lang.table.summary,
+					setup: function( selectedTable ) {
+						this.setValue( selectedTable.getAttribute( 'summary' ) || '' );
+					},
+					commit: function( data, selectedTable ) {
+						if ( this.getValue() )
+							selectedTable.setAttribute( 'summary', this.getValue() );
+						else
+							selectedTable.removeAttribute( 'summary' );
+					}
 				} ]
 			},
 			dialogadvtab && dialogadvtab.createAdvancedTab( editor, null, 'table' )

@@ -32,7 +32,7 @@ CKEDITOR.plugins.add( 'contextmenu', {
 					panel: {
 						// Allow adding custom CSS (#2202).
 						css: editor.config.contextmenu_contentsCss,
-						className: 'cke_menu_panel',
+						className: 'cke_menu_panel cke_context_menu',
 						attributes: {
 							'aria-label': editor.lang.contextmenu.options
 						}

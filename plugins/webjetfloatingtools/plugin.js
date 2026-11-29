@@ -13,7 +13,6 @@
 		//webjet nastavene na false kvoli debugu aby sa dal inspectnut
 		this.hide_on_blur = true; //!TODO: Make this an configuration option
 
-		this.toolbarsize = false;
 		this.editoroffset = false;
 		this.mousepos = {x:0, y:0};
 
@@ -706,7 +705,6 @@
 				//if (editor.floatingtools.allreadyInitialized==true) return;
 				//editor.floatingtools.allreadyInitialized = true;
 
-				unfocus_toolbar();
 
 				var editable = editor.editable();
 
@@ -805,22 +803,7 @@
 				});
 
 
-				/**
-				 * Attach the mouse-over event to the toolbar.
-				 * When cursor is above the toolbar then set opacity to 1
-				 */
 				toolbar = get_element();
-				toolbar.on('mouseover', function( mouse_event ) {
-					focus_toolbar();
-				});
-
-
-				/**
-				 * When the mouse moves out of the toolbar then make it transparent again
-				 */
-				toolbar.on('mouseout', function( mouse_event ) {
-					unfocus_toolbar();
-				})
 
 				editor.container.addClass('pos-relative');
 
@@ -919,7 +902,7 @@
 						toolbar = get_element();
 						//console.log("wjft: toolbar");
 						//console.log(toolbar);
-						unfocus_toolbar();
+
 						toolbar.show();
 
 						if (is_text_selected()) {
@@ -1345,36 +1328,12 @@
 			 * Returns the size of the floating toolbar
 			 */
 			get_toolbar_size = function() {
-				//if (! editor.floatingtools.toolbarsize) {
-					var obj = get_element();
-					//console.log(obj);
-
-					editor.floatingtools.toolbarsize = {
-						width: 0, //obj.$.offsetWidth,
-						height: 36 //obj.$.offsetHeight
-					};
-
-					var i = 0;
-					var len = obj.$.children.length;
-					//console.log("len="+len);
-					for (i=0; i<len; i++)
-					{
-						editor.floatingtools.toolbarsize.width = editor.floatingtools.toolbarsize.width + obj.$.children[i].offsetWidth;
-						//editor.floatingtools.toolbarsize.height = obj.$.children[i].offsetHeight;
-						//console.log("width["+i+"]="+editor.floatingtools.toolbarsize.width);
-					}
-				//}
-
-				var offsetTop = document.getElementById("cke_1_top").offsetTop;
-				var toolbarSize =
-				{
-					width: editor.floatingtools.toolbarsize.width + 8,
-					height: editor.floatingtools.toolbarsize.height + offsetTop
+				var bar = get_element().$;
+				var top = editor.ui.space( 'top' );
+				return {
+					width: bar.offsetWidth,
+					height: bar.offsetHeight + ( top ? top.$.offsetTop : 0 )
 				};
-				//console.log("Toolbar size:");
-				//console.log(toolbarSize);
-
-				return toolbarSize;
 			}
 
 			is_selectable = function()
@@ -1474,24 +1433,6 @@
 					return startElement.is('div,header,section') || $(startElement.$).parents('div,header,section').first().length > 0;
 				}
 			}
-
-			/**
-			 * Make the toolbar opaque
-			 */
-			focus_toolbar = function() {
-				obj = get_element();
-				obj.setOpacity(1);
-			}
-
-
-			/**
-			 * Make the toolbar transparent
-			 */
-			unfocus_toolbar = function() {
-				obj = get_element();
-				obj.setOpacity(0.5);
-			},
-
 
 			/**
 			 * Get the plugin configuration.

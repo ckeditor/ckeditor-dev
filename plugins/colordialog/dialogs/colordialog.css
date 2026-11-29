@@ -3,18 +3,174 @@
  * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license
  */
 
-.cke_colordialog_colorcell {
-	width: 12px; /* All cells have equal width which depends on parent width (in this case table parent). Width works more like max-width. */
-	height: 14px;
-	padding: 1px; /* Padding is replaced by border for focused cells. Prevents 'jumping' when adding borders. */
+.cke_colordialog_dialog {
+	--wj-color-ink: var(--wj-secondary, #13151b);
+	--wj-color-muted: var(--wj-gray-text, #686f83);
+	--wj-color-line: var(--wj-nice-gray-100, #dddfe6);
+	--wj-color-focus: var(--wj-primary, #0063fb);
+	--wj-color-font: Asap, 'WebJET Panel Asap', system-ui, sans-serif;
 }
 
-.cke_colordialog_colorcell.cke_colordialog_focused_light,
-.cke_colordialog_colorcell.cke_colordialog_focused_dark {
-	padding: 0; /* Shrink cell to allow 1px border indicating focus. */
-	border: 1px dotted #000;
+.cke_colordialog_dialog .cke_dialog_body:not(.cke_dialog_maximized) {
+	border: 1px solid var(--wj-color-line);
+	border-radius: 8px;
+	box-shadow: 0 8px 32px rgba(19, 21, 27, .18);
+	overflow: hidden;
 }
 
-.cke_colordialog_colorcell.cke_colordialog_focused_dark {
-	border-color: #FFF;
+.cke_colordialog_dialog .cke_dialog_contents_body {
+	max-width: calc(100vw - 16px);
+	vertical-align: middle;
+}
+
+.cke_colordialog_dialog .cke_dialog_page_contents[name="picker"] {
+	box-sizing: border-box;
+	max-width: 480px;
+	margin-inline: auto;
+	padding: 14px;
+}
+.cke_colordialog_dialog .cke_dialog_page_contents > table > tbody > tr > td {
+	padding: 0;
+}
+
+.cke_colordialog_dialog .cke_colordialog_label,
+.cke_colordialog_dialog .cke_colordialog_field label.cke_dialog_ui_labeled_label {
+	display: block;
+	margin: 0 0 6px;
+	text-align: start;
+	color: var(--wj-color-ink);
+	font: 14px/18px var(--wj-color-font);
+}
+
+.cke_colordialog_scroll {
+	max-height: max(100px, calc(100vh - 238px));
+	overflow-y: auto;
+}
+
+.cke_colordialog_table {
+	display: block;
+	width: 100%;
+}
+
+.cke_colordialog_table tbody { display: block; }
+
+.cke_colordialog_table tr {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 2px;
+	padding: 1px 0;
+}
+
+.cke_colordialog_table tr:last-child {
+	margin-top: 6px;
+	padding-top: 7px;
+	border-top: 1px solid var(--wj-color-line);
+}
+
+.cke_colordialog_table .cke_colordialog_colorcell {
+	position: relative;
+	box-sizing: border-box;
+	height: 17px;
+	padding: 0;
+	border: 1px solid rgba(19, 21, 27, .12);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.cke_colordialog_colorcell:hover,
+.cke_colordialog_table .cke_colordialog_focused_light {
+	outline: 2px solid var(--wj-color-ink);
+	outline-offset: -3px;
+}
+.cke_colordialog_table .cke_colordialog_focused_dark {
+	outline: 2px solid white;
+	outline-offset: -3px;
+}
+
+.cke_colordialog_selected::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 7px;
+	height: 4px;
+	border: solid white;
+	border-width: 0 0 2px 2px;
+	transform: translate(-50%, -65%) rotate(-45deg);
+	filter: drop-shadow(0 0 1px #13151b) drop-shadow(0 0 1px #13151b);
+}
+
+table.cke_colordialog_values {
+	width: 100%;
+	margin-top: 12px;
+	border-top: 1px solid var(--wj-color-line);
+}
+.cke_colordialog_values > tbody > tr {
+	display: grid;
+	grid-template-columns: minmax(83px, .85fr) minmax(106px, 1.15fr) auto;
+	gap: 10px;
+	align-items: end;
+	padding-top: 12px;
+}
+
+.cke_colordialog_readout {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 32px;
+}
+.cke_colordialog_readout span,
+.cke_colordialog_field input.cke_dialog_ui_input_text {
+	color: var(--wj-color-ink);
+	font: 13px/1.4 ui-monospace, monospace;
+}
+
+.cke_colordialog_dialog .cke_colordialog_chip {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 21px;
+	height: 21px;
+	flex-shrink: 0;
+	border: 1px solid rgba(19, 21, 27, .24);
+	border-radius: 4px;
+	pointer-events: none;
+}
+.cke_colordialog_chip:not([style*="background-color"]) {
+	background: linear-gradient(-45deg, transparent 46%, #b2b8c8 48%, #b2b8c8 52%, transparent 54%) white;
+}
+
+.cke_colordialog_field div.cke_dialog_ui_input_text { position: relative; }
+.cke_colordialog_field .cke_colordialog_chip {
+	position: absolute;
+	inset-inline-start: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+.cke_colordialog_dialog .cke_colordialog_field div.cke_dialog_ui_input_text input.cke_dialog_ui_input_text {
+	box-sizing: border-box;
+	width: 100%;
+	height: 32px;
+	padding-inline: 33px 5px;
+	font: 13px/1.4 ui-monospace, monospace;
+}
+.cke_colordialog_field input:focus-visible {
+	outline: 2px solid var(--wj-color-focus);
+	outline-offset: -1px;
+}
+.cke_colordialog_values a.cke_dialog_ui_button {
+	box-sizing: border-box;
+	height: 32px;
+}
+.cke_colordialog_values a.cke_dialog_ui_button span {
+	font: 14px/20px var(--wj-color-font);
+}
+
+@media (max-width: 380px) {
+	.cke_colordialog_dialog .cke_dialog_page_contents[name="picker"] { padding: 10px; }
+	.cke_colordialog_values > tbody > tr { gap: 6px; }
+}
+@media (forced-colors: active) {
+	.cke_colordialog_table .cke_colordialog_colorcell,
+	.cke_colordialog_dialog .cke_colordialog_chip { forced-color-adjust: none; }
 }

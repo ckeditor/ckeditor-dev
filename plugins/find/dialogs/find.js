@@ -562,8 +562,9 @@
 		return {
 			title: lang.title,
 			resizable: CKEDITOR.DIALOG_RESIZE_NONE,
-			minWidth: 350,
-			minHeight: 170,
+			minWidth: 240,
+			width: Math.min( 460, CKEDITOR.document.getWindow().getViewPaneSize().width - 16 ),
+			minHeight: 0,
 			buttons: [
 				// Close button only.
 				CKEDITOR.dialog.cancelButton( editor, {
@@ -577,13 +578,12 @@
 				accessKey: '',
 				elements: [ {
 					type: 'hbox',
-					widths: [ '230px', '90px' ],
+					className: 'cke_find_row',
 					children: [ {
 						type: 'text',
 						id: 'txtFindFind',
 						label: lang.findWhat,
 						isChanged: false,
-						labelLayout: 'horizontal',
 						accessKey: 'F',
 						onKeyDown: function( evt ) {
 							var keystroke = evt.data.getKeystroke();
@@ -598,8 +598,7 @@
 					{
 						type: 'button',
 						id: 'btnFind',
-						align: 'left',
-						style: 'width:100%',
+						className: 'cke_find_primary',
 						label: lang.find,
 						onClick: function() {
 							execFind( this.getDialog() );
@@ -610,7 +609,6 @@
 					type: 'fieldset',
 					className: 'cke_dialog_find_fieldset',
 					label: CKEDITOR.tools.htmlEncode( lang.findOptions ),
-					style: 'margin-top:29px',
 					children: [ {
 						type: 'vbox',
 						padding: 0,
@@ -641,61 +639,52 @@
 				label: lang.replace,
 				accessKey: 'M',
 				elements: [ {
-					type: 'hbox',
-					widths: [ '230px', '90px' ],
-					children: [ {
-						type: 'text',
-						id: 'txtFindReplace',
-						label: lang.findWhat,
-						isChanged: false,
-						labelLayout: 'horizontal',
-						accessKey: 'F',
-						onKeyDown: function( evt ) {
-							var keystroke = evt.data.getKeystroke();
+					type: 'text',
+					id: 'txtFindReplace',
+					label: lang.findWhat,
+					isChanged: false,
+					accessKey: 'F',
+					onKeyDown: function( evt ) {
+						var keystroke = evt.data.getKeystroke();
 
-							if ( keystroke !== ENTER_KEY ) {
-								return;
-							}
+						if ( keystroke !== ENTER_KEY ) {
+							return;
+						}
 
-							execFindInReplace( this.getDialog() );
+						execFindInReplace( this.getDialog() );
+					}
+				},
+				{
+					type: 'text',
+					id: 'txtReplace',
+					label: lang.replaceWith,
+					isChanged: false,
+					accessKey: 'R',
+					onKeyDown: function( evt ) {
+						var keystroke = evt.data.getKeystroke();
+
+						if ( keystroke !== ENTER_KEY ) {
+							return;
 						}
-					},
-					{
-						type: 'button',
-						id: 'btnFindReplace',
-						align: 'left',
-						style: 'width:100%',
-						label: lang.replace,
-						onClick: function() {
-							execReplace( this.getDialog() );
-						}
-					} ]
+
+						execReplace( this.getDialog() );
+					}
 				},
 				{
 					type: 'hbox',
-					widths: [ '230px', '90px' ],
+					className: 'cke_replace_actions',
 					children: [ {
-						type: 'text',
-						id: 'txtReplace',
-						label: lang.replaceWith,
-						isChanged: false,
-						labelLayout: 'horizontal',
-						accessKey: 'R',
-						onKeyDown: function( evt ) {
-							var keystroke = evt.data.getKeystroke();
-
-							if ( keystroke !== ENTER_KEY ) {
-								return;
-							}
-
+						type: 'button',
+						id: 'btnFindReplace',
+						className: 'cke_find_primary',
+						label: lang.replace,
+						onClick: function() {
 							execReplace( this.getDialog() );
 						}
 					},
 					{
 						type: 'button',
 						id: 'btnReplaceAll',
-						align: 'left',
-						style: 'width:100%',
 						label: lang.replaceAll,
 						isChanged: false,
 						onClick: function() {
@@ -751,6 +740,8 @@
 			} ],
 			onLoad: function() {
 				var dialog = this;
+				dialog.getElement().addClass( 'cke_find_dialog' );
+				dialog.getElement().addClass( 'wj-dialog-no-maximize' );
 
 				// Keep track of the current pattern field in use.
 				var patternField, wholeWordChkField;

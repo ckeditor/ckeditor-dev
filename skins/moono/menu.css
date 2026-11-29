@@ -45,163 +45,204 @@ Special outer level classes used in this file:
 	.cke_rtl: Available when the editor UI is on RTL.
 */
 
-/* .cke_menuitem is the element that holds the entire structure of each of the
-   menu items. */
-
-.cke_menubutton
-{
-	/* The "button" inside a menu item is a <a> element.
-	   Transforms it into a block. */
-	display: block;
-}
-
-.cke_menuitem span
-{
-	/* Avoid the text selection cursor inside menu items. */
-	cursor: default;
-}
-
-.cke_menubutton:hover,
-.cke_menubutton:focus,
-.cke_menubutton:active
-{
-	background-color: #DDDFE6;
-	display: block;
-}
-
-.cke_hc .cke_menubutton
-{
-	padding: 2px;
-}
-
-.cke_hc .cke_menubutton:hover,
-.cke_hc .cke_menubutton:focus,
-.cke_hc .cke_menubutton:active
-{
-	border: 2px solid;
-	padding: 0;
-}
-
-.cke_menubutton_inner {
-	display: table-row;
-}
-
-.cke_menubutton_icon,
-.cke_menubutton_label,
-.cke_menuarrow {
-	display: table-cell;
-}
-
-/* The menu item icon. */
-.cke_menubutton_icon
-{
-	background-color: #DDDFE6;
-	opacity: 0.70; /* Safari, Opera and Mozilla */
-	filter: alpha(opacity=70); /* IE */
+/* The HTML root of menu iframes has cke_reset_all, which sets a font and color on every span. */
+.cke_panel_container .cke_menu {
 	padding: 4px;
 }
-
-.cke_hc .cke_menubutton_icon
-{
-	height: 16px;
-	width: 0;
-	padding: 4px 0;
+.cke_menu .cke_menubutton {
+	display: block;
+	padding: 0 7px;
+	border-radius: 4px;
+	text-decoration: none;
 }
-
-.cke_menubutton:hover .cke_menubutton_icon,
-.cke_menubutton:focus .cke_menubutton_icon,
-.cke_menubutton:active .cke_menubutton_icon
-{
-	background-color: #D0D2D0;
+.cke_menubutton .cke_menubutton_inner {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 28px;
 }
-
-.cke_menubutton_disabled:hover .cke_menubutton_icon,
-.cke_menubutton_disabled:focus .cke_menubutton_icon,
-.cke_menubutton_disabled:active .cke_menubutton_icon
-{
-	/* The icon will get opacity as well when hovered. */
-	opacity: 0.3;
-	filter: alpha(opacity=30);
+.cke_menubutton .cke_menubutton_icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 18px;
 }
-
-/* The textual part of each menu item. */
-.cke_menubutton_label
-{
-	padding: 0 5px;
-	background-color: transparent;
-	width: 100%;
-	vertical-align: middle;
+.cke_menubutton .cke_menubutton_label {
+	color: var(--wj-panel-ink);
+	font: 14px/20px var(--wj-panel-font);
 }
-
-/* Keyboard shortcut placed next to the label. */
-.cke_menubutton_shortcut
-{
-	color: #979797;
+.cke_menubutton .cke_menubutton_shortcut {
+	margin-inline-start: auto;
+	color: var(--wj-panel-muted);
+	font-size: 12px;
 }
-
-.cke_menubutton_disabled .cke_menubutton_label
-{
-	/* Greyed label text indicates a disabled menu item. */
-	opacity: 0.3;
-	filter: alpha(opacity=30);
+.cke_menu .cke_menubutton_on {
+	background: #e5efff;
 }
-
-.cke_menubutton_on
-{
-	border: 1px solid #dedede;
-	background-color: #f2f2f2;
-
-	box-shadow: 0 0 2px rgba(0,0,0,.1) inset;
+.cke_menu .cke_menubutton:hover,
+.cke_menu .cke_menubutton:focus {
+	background: var(--wj-panel-hover);
 }
-
-.cke_menubutton_on .cke_menubutton_icon
-{
-	padding-right: 3px;
+.cke_menu .cke_menubutton:focus-visible {
+	outline: 2px solid var(--wj-panel-focus);
+	outline-offset: -2px;
 }
-
-.cke_menubutton:hover,
-.cke_menubutton:focus,
-.cke_menubutton:active
-{
-	background-color: #DDDFE6;
+.cke_menu .cke_menubutton_disabled {
+	opacity: .55;
 }
-
-.cke_panel_frame .cke_menubutton_label
-{
-	display: none;
-}
-
-/* The separator used to separate menu item groups. */
-.cke_menuseparator
-{
-	background-color: #D3D3D3;
+.cke_menu .cke_menuseparator {
 	height: 1px;
-	filter: alpha(opacity=70); /* IE */
-	opacity: 0.70; /* Safari, Opera and Mozilla */
+	margin: 3px 5px;
+	background: var(--wj-panel-border);
 }
 
-/* The small arrow shown for item with sub-menus. */
-.cke_menuarrow
-{
-	background-image: url(images/arrow.png);
-	background-position: 0 10px;
-	background-repeat: no-repeat;
-	padding: 0 5px;
+.cke_menubutton .cke_menuarrow {
+	margin-inline-start: auto;
+	width: 6px;
+	height: 6px;
+	border: solid var(--wj-panel-muted);
+	border-width: 1.5px 1.5px 0 0;
+	transform: rotate(45deg);
+}
+.cke_rtl .cke_menuarrow { transform: rotate(-135deg); }
+.cke_menuarrow span { display: none; }
+
+.cke_hc .cke_menubutton:focus { outline: 2px solid; }
+.cke_hc .cke_menubutton_icon { display: none; }
+
+/* WebJET Forms commands use the same Tabler outlines as the toolbar. Other commands keep their own icons. */
+.cke_menubutton__form { --wj-form-icon-y: 0px; }
+.cke_menubutton__textfield { --wj-form-icon-y: -18px; }
+.cke_menubutton__textarea { --wj-form-icon-y: -36px; }
+.cke_menubutton__select { --wj-form-icon-y: -54px; }
+.cke_menubutton__checkbox { --wj-form-icon-y: -72px; }
+.cke_menubutton__radio { --wj-form-icon-y: -90px; }
+.cke_menubutton__radioGroup { --wj-form-icon-y: -108px; }
+.cke_menubutton__radioMatrix { --wj-form-icon-y: -126px; }
+.cke_menubutton__button { --wj-form-icon-y: -144px; }
+.cke_menubutton__webjetformbutton { --wj-form-icon-y: -162px; }
+.cke_menubutton__hiddenfield { --wj-form-icon-y: -180px; }
+.cke_menubutton__label { --wj-form-icon-y: -198px; }
+.cke_menubutton__file { --wj-form-icon-y: -216px; }
+.cke_menubutton__captcha { --wj-form-icon-y: -234px; }
+
+@supports (mask-image: url("images/forms-tabler.svg")) {
+	:is(.cke_menubutton__form, .cke_menubutton__textfield, .cke_menubutton__textarea, .cke_menubutton__select, .cke_menubutton__checkbox, .cke_menubutton__radio, .cke_menubutton__radioGroup, .cke_menubutton__radioMatrix, .cke_menubutton__button, .cke_menubutton__webjetformbutton, .cke_menubutton__hiddenfield, .cke_menubutton__label, .cke_menubutton__file, .cke_menubutton__captcha) .cke_button_icon {
+		width: 18px;
+		height: 18px;
+		background: var(--wj-panel-muted) !important;
+		mask: url("images/forms-tabler.svg") 0 var(--wj-form-icon-y) / 18px auto no-repeat;
+	}
 }
 
-.cke_rtl .cke_menuarrow
-{
-	background-position: 5px -13px;
-	background-repeat: no-repeat;
+/* The context menu and its submenus render in separate iframe documents. */
+[data-cke-panel-class~="cke_context_menu"] .cke_menu {
+	box-sizing: border-box;
+	min-width: 174px;
+	padding: 5px;
 }
-
-.cke_menuarrow span
-{
-	display: none;
+[data-cke-panel-class~="cke_context_menu"] .cke_menubutton {
+	padding-inline: 8px;
 }
-
-.cke_hc .cke_menuarrow span
-{
-	vertical-align: middle;
-	display: inline;
+[data-cke-panel-class~="cke_context_menu"] .cke_menubutton_inner {
+	min-height: 32px;
+	gap: 9px;
+}
+[data-cke-panel-class~="cke_context_menu"] .cke_menubutton_shortcut {
+	padding: 1px 5px;
+	border: 1px solid var(--wj-panel-border);
+	border-radius: 4px;
+	background: #fff;
+	font: 12px/16px var(--wj-panel-font);
+	white-space: nowrap;
+}
+[data-cke-panel-class~="cke_context_menu"] .cke_menubutton_off:is(:hover, :focus) {
+	background: #f2f4f8;
+}
+[data-cke-panel-class~="cke_context_menu"] .cke_menubutton:focus-visible {
+	outline: 2px solid #68758b;
+	outline-offset: -2px;
+}
+[data-cke-panel-class~="cke_context_menu"] .cke_menu {
+	--wj-context-toolbar-sheet: url("images/toolbar-tabler.svg?v=b26d0d9a07");
+	--wj-context-table-sheet: url("images/context-table-tabler.svg");
+}
+.cke_menubutton__paste { --wj-context-offset: -0em; }
+.cke_menubutton__cut { --wj-context-offset: -1em; }
+.cke_menubutton__copy { --wj-context-offset: -2em; }
+.cke_menubutton__table { --wj-context-offset: -23em; }
+.cke_menubutton__image { --wj-context-offset: -24em; }
+.cke_menubutton__unlink { --wj-context-offset: -25em; }
+.cke_menubutton__link { --wj-context-offset: -28em; }
+.cke_menubutton__deleteElementItem,
+.cke_menubutton__tabledelete,
+.cke_menubutton__tablecell_delete,
+.cke_menubutton__tablerow_delete,
+.cke_menubutton__tablecolumn_delete { --wj-context-offset: -42em; --wj-context-ink: #ad3450; }
+.cke_menubutton__tablecell { --wj-context-offset: -0em; }
+.cke_menubutton__tablerow { --wj-context-offset: -1em; }
+.cke_menubutton__tablecolumn { --wj-context-offset: -2em; }
+.cke_menubutton__tablerow_insertBefore { --wj-context-offset: -3em; }
+.cke_menubutton__tablerow_insertAfter { --wj-context-offset: -4em; }
+.cke_menubutton__tablecolumn_insertBefore,
+.cke_menubutton__tablecell_insertBefore { --wj-context-offset: -5em; }
+.cke_menubutton__tablecolumn_insertAfter,
+.cke_menubutton__tablecell_insertAfter { --wj-context-offset: -6em; }
+.cke_menubutton__tablecell_merge { --wj-context-offset: -7em; }
+.cke_menubutton__tablecell_merge_right { --wj-context-offset: -8em; }
+.cke_menubutton__tablecell_merge_down { --wj-context-offset: -9em; }
+.cke_menubutton__tablecell_split_vertical { --wj-context-offset: -10em; }
+.cke_menubutton__tablecell_split_horizontal { --wj-context-offset: -11em; }
+.cke_menubutton__tablecell_properties { --wj-context-offset: -12em; }
+.cke_menubutton__tablecell,
+.cke_menubutton__tablerow,
+.cke_menubutton__tablecolumn,
+.cke_menubutton__tablerow_insertBefore,
+.cke_menubutton__tablerow_insertAfter,
+.cke_menubutton__tablecolumn_insertBefore,
+.cke_menubutton__tablecell_insertBefore,
+.cke_menubutton__tablecolumn_insertAfter,
+.cke_menubutton__tablecell_insertAfter,
+.cke_menubutton__tablecell_merge,
+.cke_menubutton__tablecell_merge_right,
+.cke_menubutton__tablecell_merge_down,
+.cke_menubutton__tablecell_split_vertical,
+.cke_menubutton__tablecell_split_horizontal,
+.cke_menubutton__tablecell_properties { --wj-context-sheet: var(--wj-context-table-sheet); }
+[data-cke-panel-class~="cke_context_menu"] :is(
+	.cke_menubutton__paste,
+	.cke_menubutton__cut,
+	.cke_menubutton__copy,
+	.cke_menubutton__table,
+	.cke_menubutton__image,
+	.cke_menubutton__unlink,
+	.cke_menubutton__link,
+	.cke_menubutton__deleteElementItem,
+	.cke_menubutton__tabledelete,
+	.cke_menubutton__tablecell_delete,
+	.cke_menubutton__tablerow_delete,
+	.cke_menubutton__tablecolumn_delete,
+	.cke_menubutton__tablecell,
+	.cke_menubutton__tablerow,
+	.cke_menubutton__tablecolumn,
+	.cke_menubutton__tablerow_insertBefore,
+	.cke_menubutton__tablerow_insertAfter,
+	.cke_menubutton__tablecolumn_insertBefore,
+	.cke_menubutton__tablecell_insertBefore,
+	.cke_menubutton__tablecolumn_insertAfter,
+	.cke_menubutton__tablecell_insertAfter,
+	.cke_menubutton__tablecell_merge,
+	.cke_menubutton__tablecell_merge_right,
+	.cke_menubutton__tablecell_merge_down,
+	.cke_menubutton__tablecell_split_vertical,
+	.cke_menubutton__tablecell_split_horizontal,
+	.cke_menubutton__tablecell_properties
+) .cke_button_icon {
+	width: 17px;
+	height: 17px;
+	font-size: 17px;
+	background: var(--wj-context-ink, #303b4d) !important;
+	mask: var(--wj-context-sheet, var(--wj-context-toolbar-sheet)) 0 var(--wj-context-offset) / 100% auto no-repeat;
+}
+[data-cke-panel-class~="cke_context_menu"] .cke_menubutton_label {
+	color: var(--wj-context-ink, var(--wj-panel-ink));
 }

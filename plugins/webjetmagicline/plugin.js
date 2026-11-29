@@ -72,8 +72,9 @@
 		           display: 'none',
 		           position: 'absolute',
 		           cursor: 'pointer',
-		           background: '#F7CA18',
-		           border: '1px solid #F7CA18',
+		           background: '#f8f9fc',
+		           color: '#303b4d',
+		           border: '1px solid #868ea5',
 		           'border-radius': '6px',
 		           padding: '0 5px',
 		           'font-size': '17px',
@@ -768,7 +769,7 @@
 	//
 	function initLine( that ) {
 
-		var normalStyles = 'border-top:1px solid ' + that.boxColor + '; margin-left: 2px; margin-right: 2px;';
+		var normalStyles = 'border-top:2px solid ' + that.boxColor + '; margin-left: 2px; margin-right: 2px;';
 		var defaultId = "wjmagicline";
 
 		if (that.magicLineId != ''){
@@ -779,14 +780,35 @@
 		var doc = that.doc,
 			// This the main box element that holds triangles and the insertion button
 			line = newElementFromHtml( '<span id="' + defaultId + '" contenteditable="false" style="' + CSS_COMMON + 'position:absolute;'+normalStyles+'"></span>', doc ),
-			iconPath = CKEDITOR.getUrl( this.path + 'images/' + ( env.hidpi ? 'hidpi/' : '' ) + 'icon' + ( that.rtl ? '-rtl' : '' ) + '.png' );
+			labels = that.editor.lang.webjetmagicline,
+			menuCss = CKEDITOR.getUrl( this.path + 'menu.css' ),
+			disposeTooltip;
+
+		if ( !doc.$.querySelector( 'link[href="' + menuCss + '"]' ) ) {
+			doc.appendStyleSheet( menuCss );
+		}
+
+		function clearTooltip() {
+			if ( disposeTooltip ) {
+				disposeTooltip();
+				disposeTooltip = null;
+			}
+		}
+
+		function menuButton( label, command ) {
+			return '<button type="button"' + ( command ? ' data-wjcommand="' + command + '"' : '' ) +
+				'><span class="wj-magicline-icon" aria-hidden="true"></span>' + CKEDITOR.tools.htmlEncode( label ) + '</button>';
+		}
 
 		extend( line, {
 
 			attach: function() {
 				// Only if not already attached
-				if ( !this.wrap.getParent() )
+				if ( !this.wrap.getParent() ) {
 					this.wrap.appendTo( that.editable, true );
+					if ( that.editor.config.magicline_initTooltip && this.lineChildren[ 1 ].getStyle( 'display' ) === 'none' )
+						disposeTooltip = that.editor.config.magicline_initTooltip( this.lineChildren[ 0 ].$, this.$ );
+				}
 
 				return this;
 			},
@@ -798,28 +820,20 @@
 						'<span id="' + defaultId + 'Plus" title="' + that.editor.lang.webjetmagicline.insert +
 						'" contenteditable="false">'+that.plusIcon+'</span>', doc
 					), {
-						base: CSS_COMMON + 'height:17px;width:17px; left: 50%; right 50%; transform: translateX(-50%);' +
-								'background-color: #fceba9;cursor:pointer;' +
-								'font-size: 16px;line-height:17px;border:1px solid ' + that.boxColor + ';text-align:center;',
-						looks: [
-							'top:-10px; border-radius: 2px;',
-							'top:-17px; border-radius: 2px 2px 0px 0px;',
-							'top:-1px; border-radius: 0px 0px 2px 2px;'
-						]
+						base: CSS_COMMON + 'height:18px;width:18px;left:50%;transform:translateX(-50%);box-sizing:border-box;' +
+								'background:#fceba9;color:#13151b;cursor:pointer;border-radius:5px;' +
+								'font:16px/16px Arial,sans-serif;border:1px solid ' + that.boxColor + ';text-align:center;',
+						looks: [ 'top:-10px;', 'top:-18px;', 'top:-1px;' ]
 					}
 				),
 				extend(
 						newElementFromHtml(
-							'<div id="' + defaultId + 'Items"><ul><li style="background-image:url(/admin/skins/webjet8/ckeditor/dist/plugins/webjetmagicline/img/text.png);">'+that.editor.lang.webjetmagicline.text+'</li><li data-wjcommand="image" style="background-image:url(/components/_common/admin/inline/editor-image.gif);">'+that.editor.lang.webjetmagicline.image+'</li><li data-wjcommand="webjetcomponentsDialog" style="background-image:url(/components/_common/admin/inline/editor-components.gif)">'+that.editor.lang.webjetmagicline.app+'</li><li data-wjcommand="webjethtmlboxDialog" style="background-image:url(/admin/skins/webjet8/ckeditor/dist/plugins/webjetmagicline/img/templates.png)">'+that.editor.lang.webjetmagicline.temp+'</li></ul></div>', doc
+							'<div id="' + defaultId + 'Items" class="wj-magicline-menu" contenteditable="false">' +
+								menuButton( labels.text ) + menuButton( labels.image, 'image' ) +
+								menuButton( labels.app, 'webjetcomponentsDialog' ) + menuButton( labels.temp, 'webjethtmlboxDialog' ) + '</div>', doc
 						), {
-							base: CSS_COMMON + 'height:56px;width:224px; left: 50%; right 50%; transform: translateX(-50%);box-sizing:content-box;' +
-								'background-color: #fceba9;' +
-								'font-size: 16px;line-height:17px;border:1px solid ' + that.boxColor + ';text-align:center; display: none;',
-							looks: [
-								'top:12px; border-radius: 2px;',
-								'top:-78px; border-radius: 2px 2px 0px 0px;',
-								'top:21px; border-radius: 0px 0px 2px 2px;'
-							]
+							base: 'display:none;',
+							looks: [ 'top:16px;', 'bottom:26px;', 'top:25px;' ]
 						}
 				),
 				extend( newElementFromHtml( TRIANGLE_HTML, doc ), {
@@ -842,8 +856,10 @@
 
 			detach: function() {
 				// Detach only if already attached.
-				if ( this.wrap.getParent() )
+				if ( this.wrap.getParent() ) {
+					clearTooltip();
 					this.wrap.remove();
+				}
 
 				return this;
 			},
@@ -972,6 +988,7 @@
 				for ( var i = this.lineChildren.length, child; i--; )
 					( child = this.lineChildren[ i ] ).setAttribute( 'style', child.base + child.looks[ 0 | look / 2 ] );
 
+				this.lineChildren[ 1 ].$.classList.toggle( 'wj-magicline-menu--above', look === LOOK_BOTTOM );
 				this.oldLook = look;
 			},
 
@@ -994,40 +1011,23 @@
 		// Make the box unselectable.
 		line.unselectable();
 
-		// Handle accessSpace node insertion.
-		//console.log(line);
-		//console.log(line.lineChildren);
+		// Keep editable-content handlers from treating insertion controls as page buttons.
+		line.lineChildren[ 1 ].on( 'mouseup', function( event ) {
+			event.data.stopPropagation();
+		} );
 
-		line.lineChildren[ 0 ].on( 'mouseup', function( event )
-		{
-			line.lineChildren[ 1 ].forEach( function(node)
-			{
-				//console.log(node);
+		line.lineChildren[ 1 ].on( 'click', function( event ) {
+			var button = event.data.getTarget().getAscendant( 'button', true );
+			if ( button ) {
+				event.data.preventDefault( true );
+				lineExecuteCommand( button.getAttribute( 'data-wjcommand' ), line, that, accessFocusSpace );
+			}
+		} );
 
-				if (node.$.tagName == "LI")
-				{
-					//console.log(node.getAttribute("data-wjmouseup"));
+		line.lineChildren[ 0 ].setAttribute( 'aria-label', labels.insert );
+		that.editor.once( 'contentDomUnload', clearTooltip );
 
-					if (node.getAttribute("data-wjmouseup") == null)
-					{
-						node.setAttribute("data-wjmouseup", "1");
-
-						node.on( 'mouseup', function(event)
-						{
-
-							var command = node.getAttribute("data-wjcommand");
-
-							//console.log("MOUSE UP, command="+command);
-							//console.log(event);
-							event.data.preventDefault( true );
-
-							lineExecuteCommand(command, line, that, accessFocusSpace);
-						} );
-					}
-				}
-
-			});
-
+		line.lineChildren[ 0 ].on( 'mouseup', function( event ) {
 			if (typeof window.webjethtmlboxDialogCommand === "function") {
 				setTimeout(function(){
 					//in PB we would like to directly open PB content block dialog
@@ -1036,6 +1036,7 @@
 			} else {
 				setTimeout(function(){
 					line.attach();
+					clearTooltip();
 					line.lineChildren[ 1 ].show();
 					that.hiddenMode = 1;
 				}, 100);

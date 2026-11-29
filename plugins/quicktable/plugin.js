@@ -15,7 +15,7 @@
 			quickTableWrapperClass = conf.tableWrapperClass || '',
 			quickPreviewSize = conf.qtPreviewSize || '14px',
 			quickPreviewBorder = conf.qtPreviewBorder || '1px solid #aaa',
-			quickPreviewBackground = conf.qtPreviewBackground || '#e5e5e5';
+			quickPreviewBackground = conf.qtPreviewBackground || '#a9ccff';
 
 		function makeElement( name ) {
 			return new CKEDITOR.dom.element( name, editor.document );
@@ -65,7 +65,7 @@
 				panel.hide();
 			} );
 
-			output.push( '<a style="display:block" _cke_focus=1 hidefocus=true href="javascript:void(1)">' +
+			output.push( '<a class="cke_quicktable_grid" style="display:block" _cke_focus=1 hidefocus=true href="javascript:void(1)">' +
 				'<table role="presentation" cellspacing=1 cellpadding=1 style="width: 100%; margin: 0 auto 3px;table-layout:fixed;">' );
 
 			for ( var i = 0; i < quickRows; i++ ) {
@@ -99,7 +99,7 @@
 			}
 			selection.row = rowCount - 1;
 			selection.column = columnCount - 1;
-			label.setText( rowCount + ' × ' + columnCount + ' ' + editor.lang.table.toolbar );
+			label.setText( ( rowCount ? rowCount + ' × ' + columnCount + ' ' : '' ) + editor.lang.table.toolbar );
 		}
 
 		editor.ui.add( 'Table', CKEDITOR.UI_PANELBUTTON, {
@@ -122,12 +122,14 @@
 				block.element.addClass( 'cke_colorblock' );
 
 				var caption = new CKEDITOR.dom.element( 'div' );
+				caption.addClass( 'cke_quicktable_caption' );
+				caption.setAttribute( 'aria-live', 'polite' );
 				caption.setStyles( { 'text-align': 'center', 'margin': '3px 0' } );
 				block.element.append( caption );
 				this.caption = caption;
 
 				var tableWrapper = CKEDITOR.dom.element.createFromHtml( renderQuickTable(panel) );
-				this.table = this.addEvents(tableWrapper);
+				this.table = this.addEvents( tableWrapper, panel );
 				block.element.append( tableWrapper );
 
 				var moreButton = this.createMoreButton();
@@ -150,12 +152,14 @@
 				return keys;
 			},
 
-			addEvents: function(tableWrapper){
+			addEvents: function( tableWrapper, panel ) {
 				var table = this.table = tableWrapper.getFirst();
 				var caption = this.caption;
-				table.on( 'mouseleave', function( evt ) {
-					select( caption, table, 1, 1 );
-				} );
+				function clearSelection() {
+					select( caption, table, 0, 0 );
+				}
+				table.on( 'mouseleave', clearSelection );
+				tableWrapper.on( 'blur', clearSelection );
 				table.on( 'mousemove', function( evt ) {
 					var target = evt.data.getTarget();
 					if ( target.getName() == 'td' ) {
@@ -169,38 +173,41 @@
 						row = selection.row,
 						column = selection.column;
 
-					switch ( keystroke ) {
-						case 37: // ARROW-LEFT
-							column--;
-							break;
-						case 39: // ARROW-RIGHT
-							column++;
-							break;
-						case 40: // ARROW-DOWN
-							row++;
-							break;
-						case 38: // ARROW-UP
-							row--;
-							break;
-						case 13: // ENTER
-						case 32: // SPACE
+					if ( keystroke == 13 || keystroke == 32 ) {
+						evt.data.preventDefault();
+						evt.data.stopPropagation();
+						if ( row >= 0 && column >= 0 ) {
 							insertTable( row + 1, column + 1 );
-							return;
-						default:
-							return;
-					}
-
-					if ( row < 0 || column < 0 ) {
-						this.panel.hide();
+							panel.hide();
+						}
 						return;
 					}
 
-					if ( row > quickRows - 1 || column > quickColumns - 1 ) {
-						editor.execCommand( 'table' );
+					if ( keystroke < 37 || keystroke > 40 ) {
+						return;
 					}
-					select( caption, table, row + 1, column + 1 );
 					evt.data.preventDefault();
 					evt.data.stopPropagation();
+
+					if ( row < 0 || column < 0 ) {
+						select( caption, table, 1, 1 );
+						return;
+					}
+
+					switch ( keystroke ) {
+						case 37: column += editor.lang.dir == 'rtl' ? 1 : -1; break;
+						case 39: column += editor.lang.dir == 'rtl' ? -1 : 1; break;
+						case 38: row--; break;
+						case 40: row++; break;
+					}
+
+					if ( row < 0 || column < 0 ) {
+						panel.hide();
+					} else if ( row >= quickRows || column >= quickColumns ) {
+						editor.execCommand( 'table' );
+					} else {
+						select( caption, table, row + 1, column + 1 );
+					}
 				});
 
 				return table;
@@ -227,7 +234,7 @@
 			},
 
 			onOpen: function() {
-				select( this.caption, this.table, 1, 1 );
+				select( this.caption, this.table, 0, 0 );
 			}
 		} );
 	}

@@ -421,30 +421,164 @@ a.cke_toolbox_collapser
 	margin-right: 2px;
 }
 
-/******* WEBJET ZMENY *******/
-.cke_top { background: #F3F3F6/*edeff1*/ !important; padding: 16px 8px 15px !important; border-bottom: 2px solid #F3F3F6 !important; }
-.cke_chrome { border: 0px none !important; }
-.cke_toolbar { border-right: 1px solid #edeff1 !important; }
-.cke_bottom { background: #F3F3F6 !important; }
+/* WebJET page editor ribbon. Preserve the native toolbar groups and command elements. */
+.cke_chrome { border: 0 !important; }
+.cke_top { padding: 0 !important; background: #f8f9fc !important; border-bottom: 1px solid #d9dee7 !important; }
+.cke_bottom { background: #f3f3f6 !important; }
+.cke_focus { outline: none; }
 
-a.cke_button__components, a.cke_button__paste, a.cke_button__image, a.cke_button__inlinepublish { height: 44px; }
-a.cke_button__components span, a.cke_button__inlinepublish span { height: 44px; width: 40px; background-size: auto !important; }
-a.cke_button__htmlbox span { height: 44px; width: 40px; background-size: auto !important; }
-a.cke_button__paste span {
-	height: 44px; width: 40px; background-size: auto !important;
-	/*/components/_common/admin/inline/editor-paste.gif*/
-	background-image: url("data:image/gif;base64,R0lGODlhKAAoANUAAAAAAP///3BwcZubnJGRksrLze3v8evt78/R0+Xn6Nze39vd3tja29bY2dXX2MrMzZCRkdS9Ue7XbNbBYczMzL6+vnp6enNzc3JycnBwcG9vb21tbWxsbGpqamlpaWhoaP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAACAALAAAAAAoACgAAAb/QJBwSCwKFwOLZbAwOp/QIcNyqV4sjahWS8B4v5Ct2JgQZDIIxFmQGLtBCo38cJBrmm/oZs/fPwp9fXlFHIWGh4iGbxGMjR2PkJGSkI2NURESmZkenJ2en52amREOUJiiH6mqq6yqohKkpq8TtLW2t7WvsU+nr76/wLtOvcDFwaW8xsq/wkbEy8vNRc/QxtJE1NXHstrRyMPd3tzhxddD2ZoV6uvs7e3jvxUB8/T19vQV8L7y9/31FQwYgCvGj4JBCv7+BRwIrODBhPgWOjPGD+I9gAInErTYDyPDePMOihypMOM0iiFHqiz5cR/HixJPbnzJUmPDlCpF1pR5M0BOMpIRTWJDSTNoy1cVi3q0CdLnSn9Lp1WaGsEh0I4xizjYyrVrUppR3Xx9GXaMu7NnJQYBADs=") !important;
-	background-position: 0px 0px !important;}
-span.cke_toolbar span.cke_toolgroup span.cke_button_icon.cke_button__paste_icon {
-	/*/components/_common/admin/inline/editor-paste.gif*/
-	background: url("data:image/gif;base64,R0lGODlhKAAoANUAAAAAAP///3BwcZubnJGRksrLze3v8evt78/R0+Xn6Nze39vd3tja29bY2dXX2MrMzZCRkdS9Ue7XbNbBYczMzL6+vnp6enNzc3JycnBwcG9vb21tbWxsbGpqamlpaWhoaP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAACAALAAAAAAoACgAAAb/QJBwSCwKFwOLZbAwOp/QIcNyqV4sjahWS8B4v5Ct2JgQZDIIxFmQGLtBCo38cJBrmm/oZs/fPwp9fXlFHIWGh4iGbxGMjR2PkJGSkI2NURESmZkenJ2en52amREOUJiiH6mqq6yqohKkpq8TtLW2t7WvsU+nr76/wLtOvcDFwaW8xsq/wkbEy8vNRc/QxtJE1NXHstrRyMPd3tzhxddD2ZoV6uvs7e3jvxUB8/T19vQV8L7y9/31FQwYgCvGj4JBCv7+BRwIrODBhPgWOjPGD+I9gAInErTYDyPDePMOihypMOM0iiFHqiz5cR/HixJPbnzJUmPDlCpF1pR5M0BOMpIRTWJDSTNoy1cVi3q0CdLnSn9Lp1WaGsEh0I4xizjYyrVrUppR3Xx9GXaMu7NnJQYBADs=") no-repeat 0 0 !important;
+.cke_top span.cke_toolbox {
+	--wj-cke-toolbar-wrap: wrap;
+	position: relative;
+	z-index: 101;
+	display: flow-root;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 8px !important;
+	background: #f8f9fc;
 }
-a.cke_button__image span, .cke_hidpi span.cke_button__image_icon {
-	height: 44px; width: 40px; background-size: auto !important;
-	/*/components/_common/admin/inline/editor-image.gif*/
-	background-image: url("data:image/gif;base64,R0lGODlhKAAoAOYAAAAAAP///+3v8dXX2HjN7HnO7HrO7HzP7XvO7H3P7X7Q7X/Q7YDQ7YLR7oTS7obT74jT74vV74zV8JHX8JLX8Zja8p7c86Tf9Kvh9a7j9rHk9rLk9rTl97fm98Tr+cru+9Dw/NXy/djz/dz1/t/2/uH3/+L3/73p+Mft+snu+s/w+9n0/dv1/uP4/+D3/uP4/eP3/OT3+uT3+OT39+T29uT29OX18OX17+X17eX16+X06ub06Ob05+b05ebz4ubz4Ofy3efx2enuxeruw+rtwuvsuOvsuuvrsuzqrezrse3pqOzpqezpqu7nm+3ooO3oou3oo//MAP7NB/7NCP7OCf7OCv7ODP7ODf3PEv3PFPzQF/zQGPzQGfzRHfzRH+Pj4////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAGAALAAAAAAoACgAAAf/gGBgX4SFhoeIiYmCjF8Bj5CRkpOUkl8DjIMBLZydnp+goZ0Bl5mOoqipnqSYjZuqsKGspq+xoDNeM7KlrraeTUgtM1y6SEqrvIKnvpxJWjA4Qjg0VkfIrcq1zC9QVFFUTzKfs73MOjk43lFRUzk/PqPJmqIfHqFbXUPr+0RaWfHY5oWqAMEFKBo0dEzZJ0VHDRoAaYUCQYCABlE2nHij4uTGOHnLPlmomEAEKCZXYuwwwiOGlSXXJH4KYaAiAQsni7QIUgWeEZgRy3m6YLNiClFAsPTYFTAkpxUHihKQYIJZC3LZPmGQWrGDVawCOY1YwJUAAxafOGRABdaphrIViy94OlFxLVOZLUg0gEuggApOKBDYtPuxaa0OfCtSaAFCgVTCQbO2KPEgccUNDspCvgryFV3LliG3fRUBNGjCo1t4MG3abuoJrFtzNlyptm1LtG/rrtR5t2/ctH4LHz38d+/iu48jv618ee3mzilBjw68kaLr2BMFBDOgu/fv4MOLF5+pvPnz6NMzCgQAOw==") !important;
-	background-position: 0px 0px !important; }
+:is(.cke_toolbox, .wj-cke-overflow__groups) span.cke_toolbar {
+	--wj-toolbar-sheet: url("images/toolbar-tabler.svg?v=b26d0d9a07");
+	position: relative;
+	box-sizing: border-box;
+	height: 74px;
+	padding: 0 6px;
+	border-inline-end: 1px solid #dce1ea;
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups) span.cke_toolbar:last-child { border-inline-end: 0; }
+:is(.cke_toolbox, .wj-cke-overflow__groups) .cke_toolbar > .cke_voice_label {
+	display: block;
+	position: absolute;
+	inset: 58px 0 auto;
+	width: 100%;
+	height: 15px;
+	color: #515d72;
+	font: 11.5px/15px Asap, sans-serif;
+	text-align: center;
+	white-space: nowrap;
+}
+.cke_toolbar_row { display: block; clear: both; }
+.cke_toolgroup { border: 0; box-shadow: none; background: none; margin: 0; }
+:is(.cke_toolbox, .wj-cke-overflow__groups) .cke_toolgroup { margin: 0 0 2px; }
+.cke_combo_text { width: 167px !important; }
+.cke_combopanel { width: 195px !important; }
+a.cke_button__inlinepublish, a.cke_button__inlinepublish .cke_button_icon { width: 40px; height: 44px; }
 a.cke_button__smiley { clear: both; }
+
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_toolbar a.cke_button:where(:not(.cke_button__wjstyles, .cke_button__inlinepublish, .cke_button__webjetmediagallerybutton)) {
+	display: inline-flex;
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	min-width: 26px;
+	height: 26px;
+	padding: 0 3px;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	box-shadow: none;
+	background: transparent;
+	color: #303b4d;
+	cursor: pointer;
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button .cke_button_icon {
+	margin: 0;
+	color: inherit;
+	width: 1em;
+	height: 1em;
+	font-size: 17px;
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button_expandable:not(.cke_button__wjstyles) { min-width: 33px; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button_expandable:not(.cke_button__wjstyles) .cke_button_arrow {
+	width: 5px;
+	height: 5px;
+	margin: -2px 1px 0;
+	border: 0;
+	border-inline-end: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg);
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups) a.cke_button.cke_button__wjstyles {
+	border-radius: 6px;
+	box-sizing: border-box;
+	width: 186px;
+	height: 26px;
+	margin-block: 0;
+	margin-inline-end: 4px;
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups) a.cke_button.cke_button__aibutton { color: #8243c7; }
+:is(.cke_toolbox, .wj-cke-overflow__groups) a.cke_button:is(.cke_button__paste, .cke_button__image, .cke_button__components, .cke_button__htmlbox) {
+	width: 42px;
+	height: 46px;
+	margin: 4px 3px;
+	border-radius: 7px;
+	color: var(--wj-command-ink);
+	background: var(--wj-command-surface);
+	border-color: var(--wj-command-border);
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups) a:is(.cke_button__paste, .cke_button__image, .cke_button__components, .cke_button__htmlbox) .cke_button_icon { font-size: 30px; }
+.cke_button__paste { --wj-command-ink: #855917; --wj-command-surface: #fff8e9; --wj-command-border: #ecdfc5; }
+.cke_button__image { --wj-command-ink: #176c88; --wj-command-surface: #edf8fb; --wj-command-border: #cee6ef; }
+.cke_button__components {
+	--wj-command-ink: var(--wj-secondary, #13151b);
+	--wj-command-surface: var(--wj-nice-gray, #f3f3f6);
+	--wj-command-border: var(--wj-nice-gray-100, #dddfe6);
+}
+.cke_button__htmlbox { --wj-command-ink: #9b4668; --wj-command-surface: #fff1f5; --wj-command-border: #eed4df; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button_off:not(.cke_button__wjstyles):hover { background: #eaf0f8; border-color: #cdd9e9; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button__components.cke_button_off:hover {
+	background: var(--wj-nice-gray-100, #dddfe6);
+	border-color: var(--wj-nice-gray-200, #b2b8c8);
+}
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button_on:not(.cke_button__wjstyles) { color: #095bc6; background: #e6f0ff; border-color: #bfd5f6; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button_disabled:not(.cke_button__wjstyles) { color: #9ba4b4; cursor: default; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button_disabled .cke_button_icon { opacity: 1; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button:focus-visible { outline: 2px solid #095bc6; outline-offset: -2px; }
+
+/* Each offset selects a 24-unit cell in the Tabler strip. The inset fill covers native
+   sprite and plugin backgrounds, including inline ones, while retaining command state colors. */
+
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__paste .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 0em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__cut .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -1em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__copy .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -2em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__pastetext .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -3em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__pastefromword .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -4em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__removeformat .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -5em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__bold .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -6em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__italic .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -7em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__underline .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -8em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__strike .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -9em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__subscript .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -10em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__superscript .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -11em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__textcolor .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -12em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__bgcolor .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -13em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__bulletedlist .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -14em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__numberedlist .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -15em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__outdent .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -16em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__indent .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -17em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__showblocks .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -18em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__justifyleft .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -19em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__justifycenter .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -20em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__justifyright .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -21em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__justifyblock .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -22em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__table .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -23em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__image .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -24em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__unlink .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -25em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__fontawesome .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -26em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__tooltip .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -27em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__link .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -28em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__wjforms .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -29em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__components .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -30em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__htmlbox .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -31em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__undo .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -32em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__redo .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -33em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__find .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -34em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__replace .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -35em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__grideditor .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -36em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__layout-desktop .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -37em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__layout-tablet .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -38em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__layout-mobile .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -39em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__aibutton .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -40em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 
 span.cke_toolbar a.cke_button__webjetmediagallerybutton {
 	height: 44px; width: 40px;
@@ -453,102 +587,75 @@ span.cke_toolbar a.cke_button__webjetmediagallerybutton {
 	background-repeat: no-repeat; background-position: 10px center !important;
 }
 
-.cke_toolbar_col {  }
-.cke_toolbar_row { clear: both; display: block; height: auto; width: auto; margin: 0px; float: auto; }
-
-.cke_toolbar { height: 65px; border-right: 1px solid #a6a6a6; padding-right: 4px; margin-right: 4px; }
-.cke_toolbox .cke_toolbar:last-child { border-right-width: 0px !important; margin-right: 0px; }
-.cke_toolgroup { border: 0px; background: none; box-shadow: none; }
-.cke_combo_text { width: 167px !important; }
-.cke_combopanel { width: 195px !important; }
-.cke_combo_off a.cke_combo_button:hover, .cke_combo_off a.cke_combo_button:focus
-{
-	border: 1px solid #a6a6a6;
-	text-decoration: none;
+/* The contextual toolbar points to the element or text selection it edits. */
+span.cke_floatingtools {
+	--wj-toolbar-sheet: url("images/toolbar-tabler.svg?v=b26d0d9a07");
+	box-sizing: border-box;
+	width: max-content;
+	max-width: calc(100% - 4px);
+	padding: 4px !important;
+	border: 1px solid #a5adbb !important;
+	border-radius: 5px;
+	background: #fff !important;
+	box-shadow: 0 0 13px 5px rgba(255, 209, 16, .5), 0 4px 10px rgba(39, 38, 30, .16);
+	overflow: visible;
+	z-index: 999;
 }
-
-span.cke_toolbar { position: relative; }
-span.cke_toolbar span.cke_voice_label { display: block; position: absolute; top: 55px; font-size: 9px; color: #7b7b7b; height: 0px; width: 100%; text-align: center; }
-a.cke_button_off:hover,
-a.cke_button_off:focus,
-a.cke_button_off:active,
-a.cke_button_disabled:hover,
-a.cke_button_disabled:focus,
-a.cke_button_disabled:active
-{
+span.cke_floatingtools::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -5px;
+	width: 8px;
+	height: 8px;
+	box-sizing: border-box;
+	background: #fff;
+	border: solid #a5adbb;
+	border-width: 0 1px 1px 0;
+	transform: translateX(-50%) rotate(45deg);
+	pointer-events: none;
+}
+.cke_floatingtools span.cke_toolbar {
+	height: auto;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+.cke_floatingtools .cke_toolbar > .cke_voice_label { display: none; }
+.cke_floatingtools span.cke_toolgroup { margin: 0; }
+.cke_floatingtools a.cke_combo_button {
+	margin: 0 3px;
+	border: 1px solid #a5acbb;
+	border-radius: 5px;
 	box-shadow: none;
-	text-decoration: none;
-	background-image: none;
 }
-a.cke_button { height: auto; min-height: 18px; 	transform: translateZ(0px); }
-a.cke_button:hover { background-color: #b2b8c8; cursor: pointer; }
-
-a.cke_button::before {
-    /*background: none repeat scroll 0 0 #29c01a;*/
-    bottom: 0;
-    content: "";
-    height: 3px;
-    left: 50%;
-    position: absolute;
-    right: 50%;
-    transition-duration: 0.25s;
-    transition-property: left, right;
-    transition-timing-function: ease-out;
+.cke_floatingtools .cke_combo_text { width: 85px !important; line-height: 24px; }
+.cke_floatingtools .cke_combo__fontsize .cke_combo_text { width: 55px !important; }
+.cke_floatingtools .cke_toolbar_div .cke_button + .cke_button__floatdivdelete {
+	position: relative;
+	margin-inline-start: 8px;
 }
-a.cke_button:hover::before, a.cke_button:focus::before, a.cke_button:active::before
-{
-    left: 0;
-    right: 0;
+.cke_floatingtools .cke_toolbar_div .cke_button + .cke_button__floatdivdelete::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: -5px;
+	top: 5px;
+	bottom: 5px;
+	width: 1px;
+	background: #c6cbd6;
+	pointer-events: none;
 }
-
-
-.cke_toolgroup { margin-right: 0px !important; }
-
-
-span.cke_floatingtools span.cke_toolbar { height: auto; padding-right: 4px; margin-right: 4px; }
-span.cke_floatingtools { padding: 3px !important; border: 1px solid #F7CA18 !important; background-color: #fceba9 !important; overflow: visible; }
-span.cke_floatingtools span.cke_toolgroup { margin-bottom: 0px; }
-span.cke_floatingtools span.cke_toolgroup a.cke_combo_button {margin-bottom: 0px; background-color: white; }
-span.cke_floatingtools span.cke_toolbar { border-right-width: 0px !important; margin-right: 0px; padding-right: 0px; }
-span.cke_floatingtools:before
-{
-	width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid #F7CA18;
-   content: " ";
-   position: absolute;
-   bottom: -10px;
-   left: 50%;
-   margin-left: -10px;
+.cke_floatingtools .cke_button__floatdiv, .cke_floatingtools .cke_button__floatimageedit { --wj-float-icon: -41em; }
+.cke_floatingtools .cke_button__floatdivcopy { --wj-float-icon: -2em; }
+.cke_floatingtools .cke_button__floatimage { --wj-float-icon: -24em; }
+.cke_floatingtools .cke_button__floattable { --wj-float-icon: -23em; }
+.cke_floatingtools .cke_button__floatform { --wj-float-icon: -29em; }
+.cke_floatingtools :is(.cke_button__floatdivdelete, .cke_button__floatimagedelete, .cke_button__floattabledelete, .cke_button__floatformdelete) { --wj-float-icon: -42em; }
+.cke_floatingtools .cke_button__floatdivdeletecontent { --wj-float-icon: -43em; }
+.cke_floatingtools :is(.cke_button__floatdiv, .cke_button__floatdivcopy, .cke_button__floatdivdelete, .cke_button__floatdivdeletecontent, .cke_button__floatimage, .cke_button__floatimageedit, .cke_button__floatimagedelete, .cke_button__floattable, .cke_button__floattabledelete, .cke_button__floatform, .cke_button__floatformdelete) .cke_button_icon {
+	mask: var(--wj-toolbar-sheet) 0 var(--wj-float-icon) / 100% auto no-repeat;
+	box-shadow: inset 0 0 0 1em currentColor;
 }
-span.cke_floatingtools:after
-{
-	width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 9px solid #fceba9;
-   content: " ";
-   position: absolute;
-   bottom: -9px;
-   left: 50%;
-   margin-left: -9px;
-}
-span.cke_floatingtools span.cke_toolbar span.cke_voice_label { display: none; }
-
-span.cke_toolbox span.cke_toolbar { z-index: 101; background-color: #F3F3F6; }
-
-.cke_top { background: #F3F3F6/*edeff1*/ !important; padding: 0px !important; border-bottom: 1px solid #DDDFE6 !important; }
-.cke_chrome { border: 0px none !important; }
-.cke_toolbar { border-right: 1px solid #edeff1 !important; }
-.cke_bottom { background: #F3F3F6 !important; }
-/* toto ma position relative kvoli inline toolbaru a schovaniu sa za */
-.cke_top span.cke_toolbox { padding: 16px 8px 15px !important; background-color: #F3F3F6; display: block; min-height: 60px; width: 100%; position: relative; z-index: 101; }
-.cke_focus { outline: none; }
-
-span.cke_floatingtools { z-index: 999; }
-
-a.cke_button__aibutton span.cke_button_icon {
-	transform: rotate(186deg);
-}
-a.cke_button__aibutton:hover {
-	background-color: #E3DBFF;
-}
-a.cke_button__aibutton:hover span.cke_button_icon {
-	transform: rotate(200deg);
-    transition: all 0.2s ease-in-out;
+.cke_floatingtools .cke_toolbar a.cke_button_off:is(.cke_button__floatdivdelete, .cke_button__floatdivdeletecontent, .cke_button__floatimagedelete, .cke_button__floattabledelete, .cke_button__floatformdelete) {
+	color: #ad3450;
 }

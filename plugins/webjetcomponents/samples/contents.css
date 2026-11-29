@@ -46,27 +46,6 @@ body.cke_editable { overflow-y: scroll; }
 .wj_component {display: block; width: 100% !important; height: 150px; border: 0px; opacity: 0.4; outline: solid 2px #F7CA18 !important; box-shadow: 0 -3px 0 #fceba9 inset, 0 3px 0 #fceba9 inset; margin-bottom: 5px; }
 .wj_component:hover { opacity: 1; }
 
-#wjmagiclineItems ul { list-style-type: none !important; margin: 0px !important; padding: 0px !important; }
-#wjmagiclineItems ul li
-{
-	float: left  !important; width: 52px !important; height: 52px !important; display: block !important; overflow: hidden !important;
-	/* background-color: #f7ca18; */
-	background-repeat: no-repeat !important;
-	background-position: center 2px !important;
-	background-size: auto!important;
-	cursor:pointer !important;
-	line-height: 97px !important;
-	font-size: 9px !important;
-	font-family: Arial, Helvetica, sans-serif !important;
-	color: #f7ca18;
-	padding: 0px !important;
-	margin: 2px !important;
-	border: 0px !important;
-	text-align: center !important;
-}
-#wjmagiclineItems ul li:hover { color: black; background-color: rgba(247, 202, 24, 0.31); }
-#wjmagiclineItems ul li:before { content: normal !important; }
-
 body#WebJETEditorBody label, body.is-edit-mode label { border: 1px dotted orange; }
 
 body.webjetInline { background-color: transparent; padding-top: 5px; }

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="336" viewBox="0 0 24 336" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Tabler Icons 3.44.0
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+  <g id="forms" transform="translate(0 0)">
+    <path d="M12 3a3 3 0 0 0 -3 3v12a3 3 0 0 0 3 3" />
+    <path d="M6 3a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3" />
+    <path d="M13 7h7a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-7" />
+    <path d="M5 7h-1a1 1 0 0 0 -1 1v8a1 1 0 0 0 1 1h1" />
+    <path d="M17 12h.01" />
+    <path d="M13 12h.01" />
+  </g>
+  <g id="cursor-text" transform="translate(0 24)">
+    <path d="M10 12h4" />
+    <path d="M9 4a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3" />
+    <path d="M15 4a3 3 0 0 0 -3 3v10a3 3 0 0 0 3 3" />
+  </g>
+  <g id="text-wrap" transform="translate(0 48)">
+    <path d="M4 6l16 0" />
+    <path d="M4 18l5 0" />
+    <path d="M4 12h13a3 3 0 0 1 0 6h-4l2 -2m0 4l-2 -2" />
+  </g>
+  <g id="selector" transform="translate(0 72)">
+    <path d="M8 9l4 -4l4 4" />
+    <path d="M16 15l-4 4l-4 -4" />
+  </g>
+  <g id="checkbox" transform="translate(0 96)">
+    <path d="M9 11l3 3l8 -8" />
+    <path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9" />
+  </g>
+  <g id="circle-dot" transform="translate(0 120)">
+    <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  </g>
+  <g id="list-details" transform="translate(0 144)">
+    <path d="M13 5h8" />
+    <path d="M13 9h5" />
+    <path d="M13 15h8" />
+    <path d="M13 19h5" />
+    <path d="M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" />
+    <path d="M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" />
+  </g>
+  <g id="grid-dots" transform="translate(0 168)">
+    <path d="M4 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M18 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M18 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  </g>
+  <g id="send" transform="translate(0 192)">
+    <path d="M10 14l11 -11" />
+    <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" />
+  </g>
+  <g id="hand-click" transform="translate(0 216)">
+    <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+    <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5" />
+    <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" />
+    <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+    <path d="M5 3l-1 -1" />
+    <path d="M4 7h-1" />
+    <path d="M14 3l1 -1" />
+    <path d="M15 6h1" />
+  </g>
+  <g id="eye-off" transform="translate(0 240)">
+    <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+    <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
+    <path d="M3 3l18 18" />
+  </g>
+  <g id="tag" transform="translate(0 264)">
+    <path d="M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3" />
+  </g>
+  <g id="file-upload" transform="translate(0 288)">
+    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+    <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+    <path d="M12 11v6" />
+    <path d="M9.5 13.5l2.5 -2.5l2.5 2.5" />
+  </g>
+  <g id="shield-check" transform="translate(0 312)">
+    <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+    <path d="M15 19l2 2l4 -4" />
+  </g>
+</svg>

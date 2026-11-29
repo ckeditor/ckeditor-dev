@@ -3,8 +3,6 @@
 	Version	: 1.2
 */
 
-var fontawesome = '';
-
 /*
 //https://fontawesome.com/v5/cheatsheet
 var icons = document.getElementsByClassName('icon');
@@ -1019,282 +1017,187 @@ icons[counter++] = Array('fa-x-ray', 'x-ray');
 icons[counter++] = Array('fa-yen-sign', 'yen-sign');
 icons[counter++] = Array('fa-yin-yang', 'yin-yang');
 
-var fontawesomeIcons = null;
-
-function getFontawesomeIcons() {
-    if (fontawesomeIcons != null) return fontawesomeIcons;
-
-    icons.sort();
-    fontawesomeIcons = "";
-    for (var i = 0; i < icons.length; i++) {
-        var newTitle = '';
-        var ctr = 0;
-        var title = icons[i][1];
-        title = title.split(' ');
-        for (var x = 0; x < title.length; x++) {
-            ctr++;
-            newTitle += ctr == 3 ? '<br />' : '';
-            newTitle += title[x] + ' ';
-            ctr = ctr == 3 ? 0 : ctr;
-        }
-        fontawesomeIcons += '<a href="#" onclick="klik(this);return false;" title="fa ' + icons[i][0] + ' ' + icons[i][1] + '"><span class="fa fas fa-solid ' + icons[i][0] + '"></span><div>' + newTitle + '</div></a>';
-    };
-    return fontawesomeIcons;
-}
-
-function klik(el) {
-    //console.log("Klik, id=", getDialogId());
-    document.getElementsByClassName('fontawesomeClass'+getDialogId())[0].getElementsByTagName('input')[0].value = el.getAttribute('title');
-    a = document.getElementById('fontawesome'+getDialogId());
-    a = a.getElementsByTagName('a');
-    for (i = 0; i < a.length; i++) {
-        a[i].className = '';
-    }
-    el.className += 'active';
-};
-
-function searchIcon(val) {
-    var aydi = document.getElementById('fontawesome'+getDialogId());
-    var klases = aydi.getElementsByTagName('a');
-    val = val.toLowerCase();
-    for (var i = 0, len = klases.length, klas, klasNeym; i < len; i++) {
-        klas = klases[i];
-        klasNeym = klas.getAttribute('title');
-
-        if (klasNeym && klasNeym.toLowerCase().indexOf(val) >= 0) {
-            klas.style.display = 'block';
-        } else {
-            klas.style.display = 'none';
-        }
-    }
-};
-
-function setSpanColor(color) {
-    el = document.getElementById('fontawesome'+getDialogId());
-    el = el.getElementsByTagName('span');
-    for (i = 0; i < el.length; i++) {
-        el[i].setAttribute('style', 'color:' + color)
-    }
-};
-
-function setCheckboxes() {
-    klases = '';
-    klases += document.getElementsByClassName('spinning'+getDialogId())[0].getElementsByTagName('input')[0].checked ? ' fa-spin' : klases;
-    klases += document.getElementsByClassName('fixedWidth'+getDialogId())[0].getElementsByTagName('input')[0].checked ? ' fa-fw' : klases;
-    klases += document.getElementsByClassName('bordered'+getDialogId())[0].getElementsByTagName('input')[0].checked ? ' fa-border' : klases;
-    klases += ' ' + document.getElementsByClassName('flippedRotation'+getDialogId())[0].getElementsByTagName('select')[0].value;
-    el = document.getElementById('fontawesome'+getDialogId());
-    el = el.getElementsByTagName('span');
-    for (i = 0; i < el.length; i++) {
-        el[i].className = el[i].parentNode.getAttribute('title') + klases;
-    }
-};
-
-function in_array(needle, haystack) {
-    for (var i in haystack) {
-        if (haystack[i] == needle) return true;
-    }
-    return false;
-};
-
-function getDialogId() {
-    return "-"+ckEditorInstance.name;
-}
-
 CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
+    var lang = editor.lang.fontawesome;
+    var page = 'insertFontawesome';
+    var catalog = icons.slice();
+    var rotations = ['', 'fa-rotate-90', 'fa-rotate-180', 'fa-rotate-270', 'fa-flip-horizontal', 'fa-flip-vertical'];
+    var flags = ['fa-spin', 'fa-fw', 'fa-border'];
+    var grid, selected, iconClasses;
 
-    //console.log("Adding FA dialog, editor=", editor);
-    var dialogId = "-"+editor.name;
+    var custom = (editor.config.fontAwesomeCustomIcons || '').split(/\r?\n/);
+    for (var i = 0; i < custom.length; i++) {
+        var pair = custom[i].split(':');
+        if (pair.length === 2 && pair[0] && pair[1]) catalog.push(pair);
+    }
+    catalog.sort();
 
-    //try to add custom icons
-    var customIcons = editor.config.fontAwesomeCustomIcons;
-    if (typeof customIcons != 'undefined' && customIcons != null && customIcons.length > 0) {
-        //custom icons are in format icon:text on new lines
-        customIcons = customIcons.split('\n');
-        for (var i = 0; i < customIcons.length; i++) {
-            var pair = customIcons[i].split(':');
-            if (pair.length==2) icons[counter++] = Array(pair[0], pair[1]);
+    function mark(button) {
+        if (selected) selected.setAttribute('aria-pressed', 'false');
+        selected = button;
+        if (selected) selected.setAttribute('aria-pressed', 'true');
+    }
+
+    function filter(value) {
+        var query = value.toLowerCase().trim(), count = 0;
+        for (var i = 0; i < catalog.length; i++) {
+            var matches = (catalog[i][0] + ' ' + catalog[i][1]).toLowerCase().indexOf(query) !== -1;
+            grid.children[i].hidden = !matches;
+            if (matches) count++;
         }
+        grid.lastElementChild.hidden = count > 0;
+        grid.scrollTop = 0;
+    }
+
+    function modifiers(dialog) {
+        var values = [];
+        for (var i = 0; i < flags.length; i++) {
+            if (dialog.getValueOf(page, flags[i])) values.push(flags[i]);
+        }
+        var rotation = dialog.getValueOf(page, 'flippedRotation');
+        if (rotation) values.push(rotation);
+        return values;
+    }
+
+    function updatePreview(dialog) {
+        var suffix = modifiers(dialog).join(' ');
+        for (var i = 0; i < catalog.length; i++) {
+            grid.children[i].firstChild.className = 'fa fas fa-solid ' + catalog[i][0] + ' ' + suffix;
+        }
+    }
+
+    function checkbox(flag, label) {
+        return {
+            type: 'checkbox', id: flag, label: label,
+            setup: function(widget) {
+                this.setValue((widget.data.classes || '').split(/\s+/).indexOf(flag) !== -1);
+            },
+            onChange: function() { updatePreview(this.getDialog()); }
+        };
     }
 
     return {
         title: 'Font Awesome',
-        minWidth: 600,
-        minHeight: 400,
-        resizable: false,
+        minWidth: 240,
+        width: Math.min(680, CKEDITOR.document.getWindow().getViewPaneSize().width - 16),
+        minHeight: 0,
+        resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+        onLoad: function() {
+            this.getElement().addClass('cke_fontawesome_dialog');
+            grid = this.getContentElement(page, 'icons').getElement().$;
+            var doc = grid.ownerDocument, fragment = doc.createDocumentFragment();
+            for (var i = 0; i < catalog.length; i++) {
+                var button = doc.createElement('button'), glyph = doc.createElement('i'), label = doc.createElement('span');
+                button.type = 'button';
+                button.tabIndex = -1;
+                button.setAttribute('aria-pressed', 'false');
+                button.title = catalog[i][1];
+                glyph.setAttribute('aria-hidden', 'true');
+                label.textContent = catalog[i][1];
+                button.appendChild(glyph);
+                button.appendChild(label);
+                fragment.appendChild(button);
+            }
+            grid.insertBefore(fragment, grid.firstChild);
+            grid.addEventListener('click', function(event) {
+                var button = event.target.closest('button');
+                if (!button) return;
+                mark(button);
+                iconClasses = 'fa ' + catalog[Array.prototype.indexOf.call(grid.children, button)][0];
+            });
+            grid.addEventListener('keydown', function(event) {
+                var button = event.target.closest('button');
+                if (!button) return;
+                var visible = grid.querySelectorAll('button:not([hidden])');
+                var index = Array.prototype.indexOf.call(visible, button);
+                var columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+                var offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns, Home: -index, End: visible.length - 1 - index };
+                if (event.key === 'Enter' || event.key === ' ') {
+                    button.click();
+                } else if (Object.prototype.hasOwnProperty.call(offsets, event.key)) {
+                    visible[Math.max(0, Math.min(index + offsets[event.key], visible.length - 1))].focus();
+                } else return;
+                event.preventDefault();
+                event.stopPropagation();
+            });
+        },
         contents: [{
-            id: 'insertFontawesome',
-            label: 'insertFontawesome',
+            id: page, label: 'Font Awesome',
             elements: [{
-                type: 'hbox',
-                widths: ['50%', '50%'],
+                type: 'hbox', className: 'cke_fa_settings',
                 children: [{
-                    type: 'hbox',
-                    widths: ['75%', '25%'],
+                    type: 'hbox', className: 'cke_fa_color',
                     children: [{
-                        type: 'text',
-                        id: 'colorChooser',
-                        className: 'colorChooser'+dialogId,
-                        label: editor.lang.fontawesome.color,
-                        onKeyUp: function(e) {
-                            setSpanColor(e.sender.$.value);
+                        type: 'text', id: 'colorChooser', label: lang.color,
+                        onLoad: function() {
+                            this.getInputElement().on('input', function() { grid.style.setProperty('--cke-icon-color', this.getValue()); });
                         },
                         setup: function(widget) {
-                            color = widget.data.color != '' ? widget.data.color : '';
-                            this.setValue(color);
-                            setSpanColor(color);
+                            this.setValue(widget.data.color || '');
+                            grid.style.setProperty('--cke-icon-color', this.getValue());
                         },
-                        commit: function(widget) {
-                            widget.setData('color', this.getValue());
-                        }
+                        commit: function(widget) { widget.setData('color', this.getValue()); }
                     }, {
-                        type: 'button',
-                        label: editor.lang.fontawesome.select,
-                        style: 'margin-top:1.35em',
+                        type: 'button', label: lang.select,
                         onClick: function() {
+                            var field = this.getDialog().getContentElement(page, 'colorChooser');
                             editor.getColorFromDialog(function(color) {
-                                document.getElementsByClassName('colorChooser'+dialogId)[0].getElementsByTagName('input')[0].value = color;
-                                setSpanColor(color);
+                                if (color == null) return;
+                                field.setValue(color);
+                                grid.style.setProperty('--cke-icon-color', color);
                             }, this);
                         }
                     }]
                 }, {
-                    type: 'text',
-                    id: 'size',
-                    className: 'size',
-                    label: editor.lang.fontawesome.size,
+                    type: 'text', id: 'size', label: lang.size + ' (px)',
+                    setup: function(widget) { this.setValue(widget.data.size || ''); },
+                    commit: function(widget) { widget.setData('size', this.getValue()); }
+                }, {
+                    type: 'select', id: 'flippedRotation', label: lang.flippingAndRotating,
+                    items: [[lang.normal, ''], [lang.rotate90, rotations[1]], [lang.rotate180, rotations[2]],
+                        [lang.rotate270, rotations[3]], [lang.flipHorizontal, rotations[4]], [lang.flipVertical, rotations[5]]],
                     setup: function(widget) {
-                        this.setValue(widget.data.size);
+                        var classes = (widget.data.classes || '').split(/\s+/);
+                        this.setValue(rotations.filter(function(value) { return value && classes.indexOf(value) !== -1; })[0] || '');
                     },
-                    commit: function(widget) {
-                        widget.setData('size', this.getValue());
-                    }
+                    onChange: function() { updatePreview(this.getDialog()); }
                 }]
             }, {
-                type: 'hbox',
-                widths: ['25%', '25%', '25%', '25%'],
-                children: [{
-                    type: 'checkbox',
-                    id: 'spinning',
-                    className: 'spinning'+dialogId+' cke_dialog_ui_checkbox_input',
-                    label: editor.lang.fontawesome.spinning,
-                    value: 'true',
-                    setup: function(widget) {
-                        var klases = widget.data.classes;
-                        klases = klases.split(' ');
-                        document.getElementsByClassName('spinning'+dialogId)[0].getElementsByTagName('input')[0].checked = in_array('fa-spin', klases) ? true : false;
-                        setCheckboxes();
-                    },
-                    onClick: function() {
-                        setCheckboxes();
-                    }
-                }, {
-                    type: 'checkbox',
-                    id: 'fixedWidth',
-                    className: 'fixedWidth'+dialogId+' cke_dialog_ui_checkbox_input',
-                    label: editor.lang.fontawesome.fixedWidth,
-                    value: 'true',
-                    setup: function(widget) {
-                        var klases = widget.data.classes;
-                        klases = klases.split(' ');
-                        document.getElementsByClassName('fixedWidth'+dialogId)[0].getElementsByTagName('input')[0].checked = in_array('fa-fw', klases) ? true : false;
-                        setCheckboxes();
-                    },
-                    onClick: function() {
-                        setCheckboxes();
-                    }
-                }, {
-                    type: 'checkbox',
-                    id: 'bordered',
-                    className: 'bordered'+dialogId+' cke_dialog_ui_checkbox_input',
-                    label: editor.lang.fontawesome.bordered,
-                    value: 'true',
-                    setup: function(widget) {
-                        var klases = widget.data.classes;
-                        klases = klases.split(' ');
-                        document.getElementsByClassName('bordered'+dialogId)[0].getElementsByTagName('input')[0].checked = in_array('fa-border', klases) ? true : false;
-                        setCheckboxes();
-                    },
-                    onClick: function() {
-                        setCheckboxes();
-                    }
-                }, {
-                    type: 'select',
-                    id: 'flippedRotation',
-                    className: 'flippedRotation'+dialogId+' cke_dialog_ui_checkbox_input',
-                    label: editor.lang.fontawesome.flippingAndRotating,
-                    items: [
-                        [editor.lang.fontawesome.normal, ''],
-                        [editor.lang.fontawesome.rotate90, 'fa-rotate-90'],
-                        [editor.lang.fontawesome.rotate180, 'fa-rotate-180'],
-                        [editor.lang.fontawesome.rotate270, 'fa-rotate-270'],
-                        [editor.lang.fontawesome.flipHorizontal, 'fa-flip-horizontal'],
-                        [editor.lang.fontawesome.flipVertical, 'fa-flip-vertical']
-                    ],
-                    setup: function(widget) {
-                        this.setValue(widget.data.flippedRotation ? widget.data.flippedRotation : '');
-                    },
-                    commit: function(widget) {
-                        widget.setData('flippedRotation', this.getValue());
-                    },
-                    onClick: function() {
-                        setCheckboxes();
-                    }
-                }]
+                type: 'hbox', className: 'cke_fa_flags',
+                children: [checkbox(flags[0], lang.spinning), checkbox(flags[1], lang.fixedWidth), checkbox(flags[2], lang.bordered)]
             }, {
-                type: 'text',
-                id: 'fontawesomeSearch',
-                className: 'fontawesomeSearch cke_dialog_ui_input_text',
-                label: editor.lang.fontawesome.search,
-                onKeyUp: function(e) {
-                    searchIcon(e.sender.$.value);
+                type: 'text', id: 'fontawesomeSearch', label: lang.search,
+                onLoad: function() {
+                    this.getInputElement().on('input', function() { filter(this.getValue()); });
                 }
             }, {
-                type: 'text',
-                id: 'fontawesomeClass',
-                className: 'fontawesomeClass'+dialogId,
-                style: 'display:none',
+                type: 'html', id: 'icons',
+                html: '<div class="fontawesomeIconsSelector"><div class="cke_fa_empty" role="status" hidden>' +
+                    CKEDITOR.tools.htmlEncode(lang.empty) + '</div></div>',
+                focus: function() {
+                    var button = selected && !selected.hidden ? selected : grid.querySelector('button:not([hidden])');
+                    if (button) button.focus();
+                },
+                isFocusable: function() { return grid && !!grid.querySelector('button:not([hidden])'); },
                 setup: function(widget) {
-                    var klases = '';
-                    if (widget.data.classes != '') {
-                        klases = widget.data.classes;
-                        klases = klases.split(' ');
-                        in_array('fa-border', klases) ? klases.splice(klases.indexOf('fa-border'), 1) : '';
-                        in_array('fa-fw', klases) ? klases.splice(klases.indexOf('fa-fw'), 1) : '';
-                        in_array('fa-spin', klases) ? klases.splice(klases.indexOf('fa-spin'), 1) : '';
-                        in_array('fa-rotate-90', klases) ? klases.splice(klases.indexOf('fa-rotate-90'), 1) : '';
-                        in_array('fa-rotate-180', klases) ? klases.splice(klases.indexOf('fa-rotate-180'), 1) : '';
-                        in_array('fa-rotate-270', klases) ? klases.splice(klases.indexOf('fa-rotate-270'), 1) : '';
-                        in_array('fa-flip-horizontal', klases) ? klases.splice(klases.indexOf('fa-flip-horizontal'), 1) : '';
-                        in_array('fa-flip-vertical', klases) ? klases.splice(klases.indexOf('fa-flip-vertical'), 1) : '';
-                        klases = klases.join(' ');
+                    var classes = (widget.data.classes || '').split(/\s+/);
+                    iconClasses = classes.filter(function(value) {
+                        return value && flags.indexOf(value) === -1 && rotations.indexOf(value) === -1;
+                    }).join(' ');
+                    var selectedIndex = -1;
+                    for (var i = 0; i < catalog.length; i++) {
+                        if (catalog[i][0].split(/\s+/).every(function(token) { return classes.indexOf(token) !== -1; })) selectedIndex = i;
                     }
-                    this.setValue(klases);
+                    filter('');
+                    mark(selectedIndex === -1 ? null : grid.children[selectedIndex]);
+                    updatePreview(this.getDialog());
+                    if (selected) grid.scrollTop = selected.offsetTop;
                 },
                 commit: function(widget) {
-                    var klases = '';
-                    klases += document.getElementsByClassName('spinning'+dialogId)[0].getElementsByTagName('input')[0].checked ? ' fa-spin' : '';
-                    klases += document.getElementsByClassName('fixedWidth'+dialogId)[0].getElementsByTagName('input')[0].checked ? ' fa-fw' : '';
-                    klases += document.getElementsByClassName('bordered'+dialogId)[0].getElementsByTagName('input')[0].checked ? ' fa-border' : '';
-                    klases += ' ' + document.getElementsByClassName('flippedRotation'+dialogId)[0].getElementsByTagName('select')[0].value;
-                    if (this.getValue().indexOf("cke_widget_element")==-1) klases += ' cke_widget_element';
-                    //console.log("Setting classes=", klases, "value=", this.getValue())
-                    widget.setData('classes', this.getValue() + klases);
+                    widget.setData('classes', [iconClasses].concat(modifiers(this.getDialog())).join(' ').trim());
                 }
-            }, {
-                type: 'html',
-                html: '<div id="fontawesome'+dialogId+'" class="fontawesomeIconsSelector">' + getFontawesomeIcons() + '</div>'
             }]
-        }],
-        onOk: function() {
-            glyphs = document.getElementById('fontawesome'+dialogId);
-            glyphs = glyphs.getElementsByTagName('a');
-            for (i = 0; i < glyphs.length; i++) {
-                glyphs[i].firstChild.className = glyphs[i].getAttribute('title');
-                glyphs[i].className = '';
-                glyphs[i].style.display = '';
-                glyphs[i].getElementsByTagName('span')[0].style.color = '';
-            }
-        }
-    }
+        }]
+    };
+
 });

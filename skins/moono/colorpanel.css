@@ -47,81 +47,97 @@ The COLOR PALETTE section instead is a table with a variable number of cells
 +---------------------------+
 */
 
-/* The container of the color palette. */
-.cke_colorblock
-{
-	padding: 3px;
-	font-size: 11px;
-	font-family: 'Microsoft Sans Serif', Tahoma, Arial, Verdana, Sans-Serif;
+/* Keep the configured number of columns and let floatPanel size the iframe to the palette. */
+.cke_colorblock {
+	padding: 6px;
+	color: var(--wj-panel-ink);
+	font: 14px/20px var(--wj-panel-font);
 }
 
-.cke_colorblock,
-.cke_colorblock a
-{
+.cke_colorblock a {
+	box-sizing: border-box;
+	color: inherit;
 	text-decoration: none;
-	color: #000;
-}
-
-/* The box which is to represent a single color on the color palette.
-   It is a small, square-shaped element which can be selected from the palette. */
-span.cke_colorbox
-{
-	width: 10px;
-	height: 10px;
-	border: #808080 1px solid;
-	float: left;
-}
-
-.cke_rtl span.cke_colorbox
-{
-	float: right;
-}
-
-/* The wrapper of the span.cke_colorbox. It provides an extra border and padding. */
-a.cke_colorbox
-{
-	border: #fff 1px solid;
-	padding: 2px;
-	float: left;
-	width: 12px;
-	height: 12px;
-}
-
-.cke_rtl a.cke_colorbox
-{
-	float: right;
-}
-
-/* Different states of the a.cke_colorbox wrapper. */
-a:hover.cke_colorbox,
-a:focus.cke_colorbox,
-a:active.cke_colorbox
-{
-	border: #b6b6b6 1px solid;
-	background-color: #e5e5e5;
-}
-
-/* Buttons which are visible at the top/bottom of the color palette:
-   - cke_colorauto (TOP) applies the automatic color.
-   - cke_colormore (BOTTOM) executes the color dialog.
-*/
-a.cke_colorauto,
-a.cke_colormore
-{
-	border: #fff 1px solid;
-	padding: 2px;
-	display: block;
 	cursor: pointer;
 }
 
-/* Different states of cke_colorauto/cke_colormore buttons. */
-a:hover.cke_colorauto,
-a:hover.cke_colormore,
-a:focus.cke_colorauto,
-a:focus.cke_colormore,
-a:active.cke_colorauto,
-a:active.cke_colormore
-{
-	border: #b6b6b6 1px solid;
-	background-color: #e5e5e5;
+.cke_colorblock span.cke_colorbox {
+	display: block;
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	border: 1px solid rgba(19, 21, 27, .25);
+	border-radius: 4px;
+}
+
+.cke_colorblock a.cke_colorbox {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	margin: auto;
+	border-radius: 5px;
+}
+
+.cke_colorauto,
+.cke_colormore {
+	display: block;
+	padding: 5px 7px;
+	border-radius: 4px;
+}
+
+.cke_colorauto { margin-bottom: 6px; }
+.cke_colorauto td {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font: inherit;
+}
+
+.cke_colorblock a.cke_colormore {
+	margin-top: 6px;
+	background: #f3f3f6;
+	text-align: center;
+}
+
+.cke_colorblock a:not(.cke_quicktable_grid):hover,
+.cke_colorblock a:not(.cke_quicktable_grid):focus {
+	background: var(--wj-panel-hover);
+}
+
+.cke_colorblock a:not(.cke_quicktable_grid):focus-visible {
+	outline: 2px solid var(--wj-panel-focus);
+	outline-offset: -2px;
+}
+
+.cke_quicktable_grid:focus { outline: none; }
+.cke_quicktable_caption:has(+ .cke_quicktable_grid:focus-visible) {
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+/* Keep the selected swatch distinguishable from the one being browsed with the arrow keys. */
+.cke_colorblock a.cke_colorbox[aria-selected="true"]::after {
+	content: '';
+	position: absolute;
+	width: 7px;
+	height: 4px;
+	border: solid white;
+	border-width: 0 0 2px 2px;
+	transform: translateY(-1px) rotate(-45deg);
+	filter: drop-shadow(0 0 1px #13151b) drop-shadow(0 0 1px #13151b);
+}
+
+.cke_colorhistory hr {
+	border: 0;
+	border-top: 1px solid var(--wj-panel-border);
+	margin: 5px 0;
+}
+
+@media (forced-colors: active) {
+	.cke_colorblock span.cke_colorbox,
+	.cke_colorbox[aria-selected="true"]::after {
+		forced-color-adjust: none;
+	}
 }

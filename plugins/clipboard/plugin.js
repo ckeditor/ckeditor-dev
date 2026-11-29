@@ -548,7 +548,7 @@
 		 *		} );
 		 *
 		 * @member CKEDITOR.editor
-		 * @param {Function/Object} callbackOrOptions For function, see the `callback` parameter documentation. The object was used before 4.7.0 with the `title` property, to set the paste dialog's title.
+		 * @param {Function/Object} callbackOrOptions For function, see the `callback` parameter documentation. An options object may supply a localized `title` for the fallback paste dialog.
 		 * @param {Function} callback A function that will be executed with the `data` property of the
 		 * {@link CKEDITOR.editor#event-paste paste event} or `null` if none of the capturing methods succeeded.
 		 * Since 4.7.0 the `callback` should be provided as a first argument, just like in the example above. This parameter will be removed in
@@ -581,7 +581,7 @@
 
 				// If beforePaste was canceled do not open dialog.
 				// Add listeners only if dialog really opened. 'pasteDialog' can be canceled.
-				if ( editor._.forcePasteDialog && beforePasteNotCanceled && editor.fire( 'pasteDialog' ) ) {
+				if ( editor._.forcePasteDialog && beforePasteNotCanceled && editor.fire( 'pasteDialog', onDialogOpen ) ) {
 					editor.on( 'pasteDialogCommit', onDialogCommit );
 
 					// 'dialogHide' will be fired after 'pasteDialogCommit'.
@@ -596,6 +596,15 @@
 					} );
 				} else {
 					callback( null );
+				}
+			}
+
+			function onDialogOpen( dialog ) {
+				if ( callbackOrOptions && callbackOrOptions.title ) {
+					dialog.parts.title.setText( callbackOrOptions.title );
+					dialog.once( 'hide', function() {
+						dialog.parts.title.setText( dialog.definition.title );
+					} );
 				}
 			}
 
@@ -944,7 +953,10 @@
 
 							firePasteEvents( editor, data, withBeforePaste );
 						} else if ( notification && !editor._.forcePasteDialog ) {
-							editor.showNotification( msg, 'info', editor.config.clipboard_notificationDuration );
+							var duration = editor.config.clipboard_notificationDuration;
+							if ( typeof notification === 'string' || editor.fire( 'pasteShortcutNotification', { message: msg, duration: duration } ) !== false ) {
+								editor.showNotification( msg, 'info', duration );
+							}
 						}
 
 						// Reset dialog mode (#595).
@@ -969,7 +981,7 @@
 							dataValue: pastedContent
 						} );
 					} else {
-						editor.getClipboardData( callback );
+						editor.getClipboardData( { title: data.dialogTitle }, callback );
 					}
 				}
 			};
@@ -3375,6 +3387,16 @@
  *
  * @event afterPaste
  * @member CKEDITOR.editor
+ */
+
+/**
+ * Fired when the browser requires a keyboard shortcut for a paste command. Cancel
+ * this event after displaying the hint to use the host application's notification.
+ *
+ * @event pasteShortcutNotification
+ * @member CKEDITOR.editor
+ * @param {String} data.message Localized hint including the formatted shortcut.
+ * @param {Number} data.duration Display time in milliseconds.
  */
 
 /**

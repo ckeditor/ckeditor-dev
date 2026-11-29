@@ -463,7 +463,9 @@
 			var context = tags.length === 1 ? (names.length ? tags[0].toUpperCase() : this.elementLabel(targets[0])) : targets.length ? this.lang.selection : '';
 			var label = button.querySelector('.cke_button_label');
 			var full = names.length ? (context ? context + ' + ' : '') + names.join(', ') : context || this.lang.label;
-			button.title = full;
+			// WebJET supplies a CMS tooltip for the toolbar. Standalone editors use the native title.
+			if (this.summaryTooltip) this.summaryTooltip.setTitle(full);
+			else button.title = full;
 			if (this.summaryTip) this.summaryTip.textContent = full;
 			button.setAttribute('aria-label', this.lang.label + ': ' + full);
 			button.setAttribute('aria-haspopup', 'dialog');
@@ -642,7 +644,10 @@
 			if (activePicker === this) activePicker = null;
 			if (this.button()) {
 				this.button().setAttribute('aria-expanded', 'false');
-				if (focus) this.button().focus();
+				if (focus) {
+					if (this.summaryTooltip) this.summaryTooltip.focus();
+					else this.button().focus();
+				}
 			}
 			// Returning focus after dismissal must not leave the focus tooltip open.
 			if (this.summaryTip) this.summaryTip.hidden = true;
@@ -1020,7 +1025,7 @@
 				tip.className = 'wj-styles-summary'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true');
 				button.ownerDocument.body.appendChild(tip);
 				button.addEventListener('focus', function() {
-					if (picker.panel && !picker.panel.hidden) return;
+					if (picker.summaryTooltip || (picker.panel && !picker.panel.hidden)) return;
 					var rect = button.getBoundingClientRect();
 					tip.textContent = button.title; tip.hidden = false; tip.style.zIndex = picker.layer() + 1;
 					tip.style.left = Math.max(8, Math.min(rect.left, button.ownerDocument.defaultView.innerWidth - tip.offsetWidth - 8)) + 'px';

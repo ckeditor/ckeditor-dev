@@ -947,6 +947,267 @@ tendency that these will be moved to the plugins code in the future.
 	border-radius: 3px;
 }
 
+/* Shared WebJET dialog frame and form controls. */
+.cke_find_dialog .cke_dialog_body:not(.cke_dialog_maximized),
+.cke_table_properties_dialog .cke_dialog_body:not(.cke_dialog_maximized) {
+	border: 1px solid #dddfe6;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px rgba(19, 21, 27, .18);
+	overflow: hidden;
+}
+
+.cke_find_dialog td.cke_dialog_contents_body,
+.cke_table_properties_dialog td.cke_dialog_contents_body {
+	max-width: calc(100vw - 16px);
+	padding: 0;
+	vertical-align: top;
+}
+
+.cke_find_dialog .cke_dialog_page_contents[role="tabpanel"],
+.cke_table_properties_dialog .cke_dialog_page_contents[role="tabpanel"] {
+	box-sizing: border-box;
+	max-height: max(100px, calc(100vh - 170px));
+	overflow: auto;
+	margin-inline: auto;
+	padding: 14px 16px 16px;
+	max-width: 680px;
+}
+
+.cke_table_properties_dialog .cke_dialog_page_contents table {
+	width: 100%;
+	table-layout: fixed;
+}
+.cke_table_properties_dialog .cke_dialog_page_contents td.cke_dialog_ui_vbox_child {
+	/* CKEditor can emit an inline padding on nested vbox cells. */
+	padding: 0 !important;
+}
+.cke_table_properties_dialog .cke_dialog_page_contents tr + tr > td.cke_dialog_ui_vbox_child {
+	padding-top: 12px !important;
+}
+.cke_table_properties_dialog .cke_dialog_page_contents tr.cke_dialog_ui_hbox {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	align-items: end;
+	gap: 12px;
+}
+.cke_table_properties_dialog .cke_dialog_page_contents tr.cke_dialog_ui_hbox > td {
+	width: auto !important;
+	padding: 0;
+}
+.cke_table_properties_dialog .cke_table_caption {
+	border-top: 1px solid #dddfe6;
+	padding-top: 12px;
+}
+.cke_find_dialog .cke_dialog_page_contents label.cke_dialog_ui_labeled_label,
+.cke_table_properties_dialog .cke_dialog_page_contents label.cke_dialog_ui_labeled_label {
+	display: block;
+	margin-bottom: 4px;
+	color: #49566c;
+	font: 14px/18px Asap, system-ui, sans-serif;
+	text-align: start;
+	white-space: normal;
+}
+.cke_find_dialog .cke_dialog_page_contents input.cke_dialog_ui_input_text,
+.cke_table_properties_dialog .cke_dialog_page_contents input.cke_dialog_ui_input_text,
+.cke_table_properties_dialog .cke_dialog_page_contents .cke_dialog_ui_select .cke_dialog_ui_labeled_content .cke_dialog_ui_input_select select.cke_dialog_ui_input_select {
+	box-sizing: border-box;
+	width: 100%;
+	height: 32px;
+	border: 1px solid #868ea5;
+	border-radius: 6px;
+	padding: 4px 8px;
+	background-color: #fff;
+	color: #23262e;
+	font: 14px/20px Asap, system-ui, sans-serif;
+	box-shadow: none;
+}
+.cke_table_properties_dialog .cke_dialog_page_contents :is(input, select):focus {
+	border-color: #0063fb;
+	outline: 2px solid #bfd5f6;
+}
+.cke_table_properties_dialog .cke_dialog_page_contents input:disabled {
+	background-color: #f3f3f6;
+	color: #686f83;
+	border-color: #dddfe6;
+}
+@media (max-width: 480px) {
+	.cke_table_properties_dialog .cke_dialog_page_contents tr.cke_dialog_ui_hbox {
+		grid-auto-flow: row;
+		gap: 8px;
+	}
+}
+
+/* Both clipboard commands use the same editable iframe. */
+.cke_find_dialog .cke_dialog_page_contents[role="tabpanel"] {
+	max-width: 520px;
+}
+.cke_find_dialog .cke_dialog_page_contents > table > tbody > tr > td {
+	padding: 0;
+}
+.cke_find_dialog .cke_dialog_page_contents > table > tbody > tr + tr > td {
+	padding-top: 12px;
+}
+.cke_find_dialog .cke_find_row tr {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 8px;
+}
+.cke_find_dialog .cke_replace_actions tr {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.cke_find_dialog .cke_dialog_page_contents .cke_dialog_ui_hbox > td {
+	width: auto !important;
+	padding: 0;
+}
+.cke_find_dialog .cke_dialog_page_contents a.cke_dialog_ui_button {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 32px;
+	padding: 4px 12px !important;
+}
+.cke_find_dialog .cke_dialog_page_contents a.cke_dialog_ui_button span {
+	padding: 0;
+	color: inherit;
+	font: 14px/20px Asap, system-ui, sans-serif;
+}
+.cke_find_dialog .cke_dialog_page_contents a.cke_dialog_ui_button:hover span {
+	color: #fff;
+}
+.cke_find_dialog .cke_dialog_page_contents a.cke_find_primary {
+	background: #0063fb;
+	border-color: #0063fb;
+	color: #fff;
+}
+.cke_find_dialog .cke_dialog_page_contents a.cke_find_primary span {
+	color: #fff;
+}
+.cke_find_dialog .cke_dialog_page_contents a.cke_find_primary:hover {
+	background: #0054d5;
+}
+.cke_find_dialog .cke_dialog_page_contents :is(input, a):focus-visible {
+	outline: 2px solid #0063fb;
+	outline-offset: 1px;
+}
+.cke_find_dialog fieldset.cke_dialog_ui_fieldset {
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #dddfe6;
+	border-radius: 6px;
+	background: #f8f9fc;
+}
+.cke_find_dialog fieldset.cke_dialog_ui_fieldset legend {
+	float: inline-start;
+	width: 100%;
+	margin: 0 0 4px;
+	padding: 0;
+	color: #49566c;
+	font: 600 14px/20px Asap, system-ui, sans-serif;
+}
+.cke_find_dialog fieldset .cke_dialog_ui_vbox {
+	clear: both;
+}
+.cke_find_dialog fieldset td span.cke_dialog_ui_checkbox {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin: 0;
+	padding: 3px 0;
+}
+.cke_find_dialog fieldset input[type=checkbox] {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	margin: 0;
+	accent-color: #0063fb;
+}
+.cke_find_dialog fieldset span.cke_dialog_ui_checkbox label {
+	color: #23262e;
+	font: 14px/20px Asap, system-ui, sans-serif;
+	text-align: start;
+	white-space: normal;
+	cursor: pointer;
+}
+
+.cke_paste_dialog .cke_dialog_body:not(.cke_dialog_maximized) {
+	border: 1px solid #dddfe6;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px rgba(19, 21, 27, .18);
+	overflow: hidden;
+}
+
+.cke_paste_dialog td.cke_dialog_contents_body {
+	padding: 0;
+	max-width: calc(100vw - 16px);
+}
+
+.cke_paste_dialog .cke_dialog_page_contents[name="general"] {
+	box-sizing: border-box;
+	height: 100%;
+	padding: 14px 16px;
+}
+
+.cke_paste_dialog .cke_dialog_page_contents > table,
+.cke_paste_dialog .cke_dialog_page_contents > table > tbody {
+	display: block;
+	height: 100%;
+}
+.cke_paste_dialog .cke_dialog_page_contents > table > tbody {
+	display: grid;
+	grid-template-rows: auto minmax(80px, 1fr);
+	gap: 9px;
+}
+.cke_paste_dialog .cke_dialog_page_contents tr,
+.cke_paste_dialog .cke_dialog_page_contents td,
+.cke_paste_dialog .cke_dialog_page_contents .cke_dialog_ui_html {
+	display: block;
+	height: 100%;
+	padding: 0;
+}
+
+.cke_paste_dialog .cke_paste_hint {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	white-space: normal;
+}
+.cke_paste_dialog .cke_paste_hint span {
+	color: #49566c;
+	font: 14px/1.4 Asap, system-ui, sans-serif;
+	white-space: normal;
+}
+.cke_paste_dialog .cke_paste_hint kbd {
+	flex: none;
+	padding: 2px 6px;
+	border: 1px solid #dddfe6;
+	border-radius: 4px;
+	background: #f8f9fc;
+	color: #49566c;
+	font: 12px/16px system-ui, sans-serif;
+}
+
+.cke_paste_dialog iframe.cke_pasteframe {
+	display: block;
+	box-sizing: border-box;
+	/* The CMS maximize control also writes inline pixel dimensions. */
+	width: 100% !important;
+	height: 100% !important;
+	border: 1px solid #868ea5;
+	border-radius: 6px;
+}
+.cke_paste_dialog iframe.cke_pasteframe:focus {
+	border-color: #0063fb;
+	outline: 2px solid #bfd5f6;
+}
+
 .cke_dialog .cke_hand
 {
 	cursor: pointer;

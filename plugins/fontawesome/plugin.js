@@ -7,10 +7,10 @@
 CKEDITOR.plugins.add('fontawesome', {
     requires: 'widget',
     icons: 'fontawesome',
-    lang: 'sk,cs,en',
+    lang: 'en,cs,de,es,fr,hr,hu,pl,ru,sk',
     init: function(editor) {
         editor.widgets.add('FontAwesome', {
-            button: 'Insert Font Awesome',
+            button: editor.lang.fontawesome.insert,
             template: '<span class="" style=""></span>',
             dialog: 'fontawesomeDialog',
             allowedContent: 'span(!fa){style}',
@@ -44,6 +44,7 @@ CKEDITOR.plugins.add('fontawesome', {
                         continue;
                     }
                     else if (cls.indexOf("fa-")==0) {
+                        if (cls == "fa-fw") continue;
                         var isValid = false;
                         //vynimky fa-xs ... fa-10x, fa-fw,
                         if (cls.length<=6) isValid = true;
@@ -80,7 +81,7 @@ CKEDITOR.plugins.add('fontawesome', {
                     CKEDITOR.document.appendStyleSheet(paths[i]);
                 }
             }
-            CKEDITOR.document.appendStyleSheet(CKEDITOR.plugins.getPath('fontawesome') + 'fontawesome.css');
+            CKEDITOR.document.appendStyleSheet(CKEDITOR.getUrl(CKEDITOR.plugins.getPath('fontawesome') + 'fontawesome.css'));
             CKEDITOR.hasFA = true;
         }
     }
