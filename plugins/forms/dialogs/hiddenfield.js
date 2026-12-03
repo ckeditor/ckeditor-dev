@@ -7,8 +7,13 @@ CKEDITOR.dialog.add( 'hiddenfield', function( editor ) {
 	return {
 		title: editor.lang.forms.hidden.title,
 		hiddenField: null,
-		minWidth: 350,
-		minHeight: 110,
+		minWidth: 480,
+		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
+		},
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		getModel: function( editor ) {
 			var selection = editor.getSelection(),
 				element = selection.getSelectedElement();

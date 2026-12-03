@@ -20,8 +20,9 @@ CKEDITOR.dialog.add( 'fileDialog', function( editor ) {
 
 	return {
 		title: editor.lang.webjetcomponents.forms.file,
-		minWidth: 350,
-		minHeight: 150,
+		minWidth: 480,
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		onShow: function() {
 			delete this.textField;
 
@@ -56,6 +57,8 @@ CKEDITOR.dialog.add( 'fileDialog', function( editor ) {
             if (form != null) form.setAttribute("enctype", "multipart/form-data");
 		},
 		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
 			this.foreach( function( contentObj ) {
 				if ( contentObj.getValue ) {
 					if ( !contentObj.setup )

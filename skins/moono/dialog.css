@@ -1360,3 +1360,117 @@ a.cke_dialog_tab:focus
 	border: none;
 	color: #000;
 }
+/* Form element dialogs share the CMS controls and compact dialog frame. */
+.cke_forms_iframe_dialog .cke_dialog_body,
+.cke_forms_dialog .cke_dialog_body {
+    border: 1px solid #dddfe6;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(19, 21, 27, .18);
+    overflow: hidden;
+}
+.cke_forms_dialog .cke_dialog_title { padding-right: 56px; white-space: normal; }
+.cke_forms_dialog td.cke_dialog_contents_body { padding: 0; vertical-align: top; }
+.cke_forms_dialog .cke_dialog_page_contents[role="tabpanel"] {
+    box-sizing: border-box;
+    padding: 16px;
+    margin-top: 0;
+    max-width: calc(100vw - 24px);
+    max-height: max(160px, calc(100vh - 190px));
+    overflow: auto;
+}
+.cke_forms_dialog .cke_dialog_page_contents > table { width: 100%; table-layout: fixed; }
+.cke_forms_dialog td.cke_dialog_ui_vbox_child { padding: 0 !important; }
+.cke_forms_dialog tr + tr > td.cke_dialog_ui_vbox_child { padding-top: 14px !important; }
+.cke_forms_dialog tr.cke_dialog_ui_hbox > td { padding: 0 12px 0 0; vertical-align: top; }
+.cke_forms_dialog tr.cke_dialog_ui_hbox > td:last-child { padding-right: 0; }
+.cke_forms_dialog .cke_dialog_page_contents label.cke_dialog_ui_labeled_label {
+    display: block;
+    margin-bottom: 5px;
+    color: #49566c;
+    font: 14px/20px Asap, system-ui, sans-serif;
+    white-space: normal;
+}
+.cke_forms_dialog .cke_dialog_page_contents input.cke_dialog_ui_input_text,
+.cke_forms_dialog .cke_dialog_page_contents textarea.cke_dialog_ui_input_textarea,
+.cke_forms_dialog .cke_dialog_page_contents select.cke_dialog_ui_input_select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 32px;
+    padding: 5px 8px;
+    border: 1px solid #868ea5;
+    border-radius: 6px;
+    background: white;
+    color: #23262e;
+    font: 14px/20px Asap, system-ui, sans-serif;
+    box-shadow: none;
+}
+.cke_forms_dialog .cke_dialog_page_contents textarea { min-height: 100px; resize: vertical; }
+.cke_forms_dialog .cke_dialog_page_contents select[size] {
+    width: 100% !important;
+    height: 136px !important;
+    padding: 4px;
+}
+.cke_forms_dialog select[size] option { padding: 4px 6px; border-radius: 3px; }
+.cke_forms_dialog .cke_dialog_page_contents :is(input, select, textarea):focus-visible {
+    outline: 2px solid #bfd5f6;
+    outline-offset: 1px;
+    border-color: #0063fb;
+}
+.cke_forms_dialog .cke_dialog_page_contents span.cke_dialog_ui_checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    white-space: normal;
+}
+.cke_forms_dialog .cke_dialog_page_contents span.cke_dialog_ui_checkbox label {
+    text-align: start;
+    margin: 0;
+    font: 14px/20px Asap, system-ui, sans-serif;
+    white-space: normal;
+}
+.cke_forms_dialog input[type=checkbox] {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0;
+    accent-color: #0063fb;
+}
+.cke_forms_dialog .cke_dialog_page_contents a.cke_dialog_ui_button {
+    box-shadow: none;
+    text-shadow: none;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #868ea5;
+    background: white;
+}
+.cke_forms_dialog .cke_dialog_page_contents a.cke_dialog_ui_button span {
+    font: 14px/20px Asap, system-ui, sans-serif;
+    color: #23262e;
+    background: transparent;
+    padding: 0;
+}
+.cke_forms_dialog .cke_dialog_page_contents a.cke_dialog_ui_button:hover { background: #f3f3f6; }
+.cke_forms_dialog .cke_dialog_page_contents a.cke_dialog_ui_button:hover span { background: transparent; }
+/* Advanced form settings are rendered by the CMS as an HTML table. */
+.cke_forms_dialog .cke_dialog_ui_html td { padding: 6px; vertical-align: top; }
+.cke_forms_dialog .cke_dialog_ui_html label { white-space: normal; }
+.cke_forms_dialog .cke_dialog_ui_html input[type=text],
+.cke_forms_dialog .cke_dialog_ui_html textarea { box-sizing: border-box; max-width: 100%; }
+
+.cke_forms_dialog .cke_dialog_page_contents label.cke_dialog_ui_labeled_label { text-align: start; }
+.cke_forms_dialog .cke_dialog_ui_select:has(select[size]),
+.cke_forms_dialog .cke_dialog_ui_input_select:has(> select[size]) { height: auto !important; width: 100% !important; }
+.cke_forms_dialog .cke_forms_select_actions tr.cke_dialog_ui_hbox {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+}
+.cke_forms_dialog .cke_forms_select_actions tr.cke_dialog_ui_hbox > td { width: auto !important; padding: 0; }
+.cke_forms_dialog .cke_forms_select_actions tr.cke_dialog_ui_hbox > td:last-child { grid-column: 1 / -1; }
+.cke_forms_dialog .cke_dialog_ui_html,
+.cke_forms_dialog .cke_dialog_ui_html span { font: 14px/20px Asap, system-ui, sans-serif; color: #49566c; }
+.cke_forms_dialog .cke_dialog_forms_select_order_txtsize tr.cke_dialog_ui_hbox { display: flex; align-items: flex-end; gap: 8px; }
+.cke_forms_dialog .cke_dialog_forms_select_order_txtsize tr.cke_dialog_ui_hbox > td { width: auto !important; padding: 0 0 6px; }
+.cke_forms_dialog .cke_dialog_forms_select_order_txtsize tr.cke_dialog_ui_hbox > td:first-child { width: 86px !important; padding: 0; }

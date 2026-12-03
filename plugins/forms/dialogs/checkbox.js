@@ -6,8 +6,13 @@
 CKEDITOR.dialog.add( 'checkbox', function( editor ) {
 	return {
 		title: editor.lang.forms.checkboxAndRadio.checkboxTitle,
-		minWidth: 350,
-		minHeight: 140,
+		minWidth: 480,
+		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
+		},
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		getModel: function( editor ) {
 			var element = editor.getSelection().getSelectedElement();
 

@@ -1,8 +1,13 @@
 CKEDITOR.dialog.add( 'labelDialog', function( editor ) {
     return {
         title: editor.lang.webjetcomponents.forms.labelProperties,
-        minWidth: 400,
-        minHeight: 200,
+        minWidth: 480,
+		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
+		},
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+        minHeight: 0,
 
         contents: [
             {

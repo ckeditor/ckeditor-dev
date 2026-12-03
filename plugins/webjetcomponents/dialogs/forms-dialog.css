@@ -1,0 +1,33 @@
+
+/* This stylesheet is loaded only by the group and matrix dialog documents. */
+html, body { height: 100%; background: #fff; color: #23262e; font-family: Asap, system-ui, sans-serif; }
+#wjDialogHeaderTableRow { display: none; }
+#componentsWindowTableMainDiv { padding: 0 !important; }
+.box_tab { border-bottom: 1px solid #dddfe6; background: #f3f3f6; }
+ul.tab_menu { display: flex; padding: 0 16px !important; margin: 0; }
+ul.tab_menu li, ul.tab_menu li a { background: transparent !important; border: 0; }
+ul.tab_menu li a { padding: 12px 8px; color: #687087; font: 14px/20px Asap, system-ui, sans-serif; }
+ul.tab_menu li.active a, ul.tab_menu li.openFirst a { color: #0063fb; border-bottom: 2px solid #0063fb; }
+div.tab-page { box-sizing: border-box; padding: 16px !important; overflow: auto; min-height: 0 !important; }
+div.tab-page > form > .col-sm-12 { padding: 0 !important; }
+.form-group { margin-bottom: 16px; }
+.control-label { display: block; margin-bottom: 6px; color: #49566c; }
+.input-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.input-group label, .checkbox label { display: inline-flex; gap: 8px; align-items: center; margin: 0 12px 0 0 !important; padding: 0; }
+input[type=checkbox], input[type=radio] { position: static !important; width: 16px; height: 16px; margin: 0 !important; accent-color: #0063fb; }
+td, input, select, textarea, label { font-size: 14px !important; }
+input[type=text] { min-height: 32px; border: 1px solid #868ea5 !important; border-radius: 6px; padding: 5px 8px !important; max-width: 100%; }
+input[type=text]:focus { outline: 2px solid #bfd5f6; border-color: #0063fb !important; }
+.help-block { flex-basis: 100%; color: #687087; font-size: 13px; line-height: 18px; margin: 4px 0 0; }
+input[type=submit].button { padding: 6px 16px; border: 1px solid #0063fb; border-radius: 6px; background: #0063fb; color: white; min-height: 32px; }
+input[type=submit].button:hover { background: #004fc9; border-color: #004fc9; }
+.table-responsive { border: 1px solid #dddfe6; border-radius: 6px; }
+.table { margin: 0; }
+.table td { padding: 8px; vertical-align: middle; border-color: #dddfe6; }
+
+#componentsWindowTable, #componentsWindowTableMainDiv { height: 100% !important; width: 100%; }
+.box_tab { position: relative !important; top: auto !important; left: auto !important; float: none !important; height: auto !important; width: 100%; }
+.tab-pane.toggle_content { position: static !important; height: calc(100vh - 46px) !important; overflow: auto; }
+div.tab-page { position: static !important; height: auto !important; max-height: none !important; overflow: visible; }
+ul.tab_menu li { float: none; }
+ul.tab_menu li a { display: block; }

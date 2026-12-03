@@ -123,8 +123,13 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 
 	return {
 		title: editor.lang.forms.select.title,
-		minWidth: CKEDITOR.env.ie ? 460 : 395,
-		minHeight: CKEDITOR.env.ie ? 320 : 300,
+		minWidth: 640,
+		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
+		},
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		getModel: function( editor ) {
 			var element = editor.getSelection().getSelectedElement();
 
@@ -179,7 +184,7 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 				id: '_cke_saved_name',
 				type: 'text',
 				widths: [ '25%', '75%' ],
-				labelLayout: 'horizontal',
+				labelLayout: 'vertical',
 				label: editor.lang.common.name,
 				'default': '',
 				accessKey: 'N',
@@ -204,7 +209,7 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 				id: 'txtValue',
 				type: 'text',
 				widths: [ '25%', '75%' ],
-				labelLayout: 'horizontal',
+				labelLayout: 'vertical',
 				label: editor.lang.forms.select.value,
 				style: 'width:350px',
 				'default': '',
@@ -226,7 +231,7 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 				children: [ {
 					id: 'txtSize',
 					type: 'text',
-					labelLayout: 'horizontal',
+					labelLayout: 'vertical',
 					label: editor.lang.forms.select.size,
 					'default': '',
 					accessKey: 'S',
@@ -279,7 +284,7 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 						label: '',
 						title: '',
 						size: 5,
-						style: 'width:115px;height:75px',
+						style: 'width:100%;height:136px',
 						items: [],
 						onChange: function() {
 							var dialog = this.getDialog(),
@@ -333,7 +338,7 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 						id: 'cmbValue',
 						label: '',
 						size: 5,
-						style: 'width:115px;height:75px',
+						style: 'width:100%;height:136px',
 						items: [],
 						onChange: function() {
 							var dialog = this.getDialog(),
@@ -439,6 +444,7 @@ CKEDITOR.dialog.add( 'select', function( editor ) {
 			},
 			{
 				type: 'hbox',
+				className: 'cke_forms_select_actions',
 				widths: [ '40%', '20%', '40%' ],
 				children: [ {
 					type: 'button',

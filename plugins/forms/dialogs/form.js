@@ -8,8 +8,9 @@ CKEDITOR.dialog.add( 'form', function( editor ) {
 
 	return {
 		title: editor.lang.forms.form.title,
-		minWidth: 350,
-		minHeight: 200,
+		minWidth: 640,
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		getModel: function( editor ) {
 			return editor.elementPath().contains( 'form', 1 ) || null;
 		},
@@ -33,6 +34,8 @@ CKEDITOR.dialog.add( 'form', function( editor ) {
 			this.commitContent( element );
 		},
 		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
 			function autoSetup( element ) {
 				this.setValue( element.getAttribute( this.id ) || '' );
 			}

@@ -16,10 +16,7 @@ int matrixRows = Tools.getIntValue(Tools.getRequestParameter(request, "matrixRow
 int matrixCols = Tools.getIntValue(Tools.getRequestParameter(request, "matrixCols"), 5);
 %>
 <jsp:include page="/components/top.jsp"/>
-<style type="text/css">
-	.checkbox label {margin-left: 20px;}
-	.checkbox label input {margin-top: 2px;}
-</style>
+<link rel="stylesheet" href="forms-dialog.css?v=3" />
 <div class="box_tab box_tab_thin left">
 	<ul class="tab_menu" id="Tabs" style="background-color:transparent;">
 		<li class="first openFirst"><a href="#" onclick="showHideTab('1');" id="tabLink1"><iwcm:text key="components.forms.radio_group.title"/></a></li>
@@ -123,6 +120,13 @@ int matrixCols = Tools.getIntValue(Tools.getRequestParameter(request, "matrixCol
 
 <script type="text/javascript" src="/components/form/check_form.js"></script>
 <script type="text/javascript">
+$(function() {
+    var dialog = parent.CKEDITOR.dialog.getCurrent();
+    dialog.getElement().addClass('cke_forms_iframe_dialog');
+    dialog.resize(Math.min(800, parent.innerWidth - 32), Math.min(520, parent.innerHeight - 160));
+    var size = dialog.getSize();
+    dialog.move(Math.max(16, (parent.innerWidth - size.width) / 2), Math.max(16, (parent.innerHeight - size.height) / 2));
+});
 var htmlCode = '';
 
 $(function(){
